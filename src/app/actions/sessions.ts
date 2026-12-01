@@ -153,7 +153,9 @@ export async function getSessionById(id: string): Promise<{
   pool.query(`UPDATE public.recorded_sessions SET view_count = view_count + 1 WHERE id = $1`, [id]).catch(() => null);
 
   const streamToken = generateStreamToken(row.id, user ? user.id : 'anon', 900);
-  const streamUrl = `/api/sessions/${row.id}/stream?token=${encodeURIComponent(streamToken)}`;
+  const rawTarget = String(row.video_url || row.video_asset_id || '');
+  const isHlsStream = row.storage_provider === 'cloudflare_stream' || rawTarget.toLowerCase().includes('.m3u8');
+  const streamUrl = `/api/sessions/${row.id}/stream?token=${encodeURIComponent(streamToken)}${isHlsStream ? '&hls=1' : ''}`;
 
   const session: RecordedSession = {
     id: row.id,

@@ -67,7 +67,9 @@ export function SecureVideoPlayer({
       hlsRef.current = null;
     }
 
-    if (Hls.isSupported()) {
+    const shouldUseHls = src.toLowerCase().includes('.m3u8') || src.includes('hls=1');
+
+    if (shouldUseHls && Hls.isSupported()) {
       const hls = new Hls({
         enableWorker: true,
         lowLatencyMode: false,
@@ -129,6 +131,9 @@ export function SecureVideoPlayer({
       });
     } else {
       video.src = src;
+      const onReady = () => setIsLoading(false);
+      video.addEventListener('loadedmetadata', onReady, { once: true });
+      video.addEventListener('canplay', onReady, { once: true });
       video.load();
     }
 

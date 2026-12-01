@@ -90,15 +90,26 @@ export async function GET(
       }
 
       // Direct Video File (e.g. .mp4, .mov, .webm) via secure tokenized Range chunk streaming
-      const range = request.headers.get('range');
+      const CHUNK_SIZE = 4 * 1024 * 1024; // 4 MB chunks for fast startup and buffering
+      const rawRange = request.headers.get('range');
       const fetchHeaders: Record<string, string> = {};
-      if (range) {
-        fetchHeaders['Range'] = range;
+
+      if (rawRange) {
+        const openMatch = rawRange.match(/^bytes=(\d+)-$/i);
+        if (openMatch) {
+          const start = Number(openMatch[1]);
+          fetchHeaders['Range'] = `bytes=${start}-${start + CHUNK_SIZE - 1}`;
+        } else {
+          fetchHeaders['Range'] = rawRange;
+        }
+      } else {
+        fetchHeaders['Range'] = `bytes=0-${CHUNK_SIZE - 1}`;
       }
 
       const videoRes = await fetch(targetUrl, {
         headers: fetchHeaders,
         cache: 'no-store',
+        signal: request.signal,
       });
 
       if (!videoRes.ok && videoRes.status !== 206) {
