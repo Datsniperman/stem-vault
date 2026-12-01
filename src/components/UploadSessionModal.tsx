@@ -69,18 +69,22 @@ export function UploadSessionModal({ isOpen, onClose, onSuccess }: UploadSession
     onClose();
   };
 
-  // Upload file via same-origin streaming endpoint to bypass cross-origin CORS limitations
+  // Upload file directly to R2 presigned URL (with fallback to local proxy if R2 is not configured)
   const uploadToStorage = async (
     file: File,
     folder: string,
     onProgress: (percent: number) => void
   ): Promise<string> => {
+    const resolvedContentType =
+      file.type ||
+      (file.name.toLowerCase().endsWith('.mkv') ? 'video/x-matroska' : 'application/octet-stream');
+
     const presignRes = await fetch('/api/storage/presign', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         filename: file.name,
-        contentType: file.type || 'application/octet-stream',
+        contentType: resolvedContentType,
         folder,
       }),
     });
@@ -90,14 +94,13 @@ export function UploadSessionModal({ isOpen, onClose, onSuccess }: UploadSession
       throw new Error(data?.error || 'Failed to prepare cloud upload');
     }
 
-    const { key, publicUrl } = await presignRes.json();
-    const proxyUploadUrl = `/api/storage/upload?key=${encodeURIComponent(key)}`;
+    const { uploadUrl, publicUrl } = await presignRes.json();
 
     return new Promise((resolve, reject) => {
       const xhr = new XMLHttpRequest();
       activeXhrRef.current = xhr;
-      xhr.open('PUT', proxyUploadUrl, true);
-      xhr.setRequestHeader('Content-Type', file.type || 'application/octet-stream');
+      xhr.open('PUT', uploadUrl, true);
+      xhr.setRequestHeader('Content-Type', resolvedContentType);
 
       xhr.upload.onprogress = (evt) => {
         if (evt.lengthComputable) {
@@ -123,6 +126,11 @@ export function UploadSessionModal({ isOpen, onClose, onSuccess }: UploadSession
       xhr.onerror = () => {
         activeXhrRef.current = null;
         reject(new Error('Network error during file upload. Check your connection.'));
+      };
+
+      xhr.onabort = () => {
+        activeXhrRef.current = null;
+        reject(new Error('Upload cancelled.'));
       };
 
       xhr.send(file);
