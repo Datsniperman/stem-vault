@@ -6,6 +6,7 @@ import { verifyJwt } from '@/lib/db/jwt';
 import { isUserAdmin } from '@/lib/auth/admin';
 import { hasMemberAccess } from '@/lib/auth/tiers';
 import { generateStreamToken } from '@/lib/video/tokens';
+import { announceSession } from '@/lib/discord';
 import { RecordedSession, RecordedSessionListItem } from '@/types/sessions';
 
 async function getSessionUser() {
@@ -235,7 +236,47 @@ export async function createRecordedSession(data: {
     ]
   );
 
-  return { success: true, session: result.rows[0] };
+  const createdSession = result.rows[0];
+
+  // Announce published session to Discord channel (1577150803024678982) + create discussion thread
+  if (createdSession && createdSession.published !== false) {
+    try {
+      const discordId =
+        user?.user_metadata?.discord_id ||
+        user?.user_metadata?.provider_id ||
+        null;
+      const uploaderHandle =
+        user?.user_metadata?.server_display_name ||
+        user?.user_metadata?.display_name ||
+        user?.email?.split('@')[0] ||
+        'Staff';
+
+      const { messageId, threadId } = await announceSession({
+        sessionId: createdSession.id,
+        title: createdSession.title,
+        description: createdSession.description,
+        presenter: createdSession.presenter,
+        durationSeconds: createdSession.duration_seconds,
+        thumbnailUrl: createdSession.thumbnail_url,
+        requiredTier: createdSession.required_tier,
+        uploaderHandle,
+        discordId,
+      });
+
+      if (messageId || threadId) {
+        await pool
+          .query(
+            `UPDATE public.recorded_sessions SET discord_message_id = $1, discord_thread_id = $2 WHERE id = $3`,
+            [messageId, threadId, createdSession.id]
+          )
+          .catch(() => null);
+      }
+    } catch (discErr) {
+      console.error('[sessions/create] Discord announcement error:', discErr);
+    }
+  }
+
+  return { success: true, session: createdSession };
 }
 
 /**
