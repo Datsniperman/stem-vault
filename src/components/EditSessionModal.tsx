@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { X, Video, AlertCircle, Loader2, CheckCircle2, Trash2 } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { X, Video, AlertCircle, Loader2, CheckCircle2, Trash2, Upload } from 'lucide-react';
 import { RecordedSessionListItem } from '@/types/sessions';
 
 interface EditSessionModalProps {
@@ -25,10 +25,62 @@ export function EditSessionModal({
   const [videoAssetId, setVideoAssetId] = useState('');
   const [videoUrl, setVideoUrl] = useState('');
   const [thumbnailUrl, setThumbnailUrl] = useState('');
+  const [thumbUploadProgress, setThumbUploadProgress] = useState<number | null>(null);
+  const [uploadingThumb, setUploadingThumb] = useState(false);
   const [published, setPublished] = useState(true);
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const thumbInputRef = useRef<HTMLInputElement | null>(null);
+
+  const handleThumbUpload = async (file: File) => {
+    setUploadingThumb(true);
+    setThumbUploadProgress(0);
+    setError(null);
+    try {
+      const contentType = file.type || 'image/jpeg';
+      const presignRes = await fetch('/api/storage/presign', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          filename: file.name,
+          contentType,
+          folder: 'thumbnails',
+        }),
+      });
+
+      if (!presignRes.ok) {
+        const data = await presignRes.json().catch(() => null);
+        throw new Error(data?.error || 'Failed to prepare thumbnail upload.');
+      }
+
+      const { uploadUrl, publicUrl } = await presignRes.json();
+
+      await new Promise<void>((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open('PUT', uploadUrl, true);
+        xhr.setRequestHeader('Content-Type', contentType);
+        xhr.upload.onprogress = (evt) => {
+          if (evt.lengthComputable) {
+            setThumbUploadProgress(Math.round((evt.loaded / evt.total) * 100));
+          }
+        };
+        xhr.onload = () => {
+          if (xhr.status >= 200 && xhr.status < 300) resolve();
+          else reject(new Error(`Thumbnail upload failed (HTTP ${xhr.status})`));
+        };
+        xhr.onerror = () => reject(new Error('Network error uploading thumbnail.'));
+        xhr.send(file);
+      });
+
+      setThumbnailUrl(publicUrl);
+    } catch (err: any) {
+      setError(err?.message || 'Failed to upload thumbnail.');
+    } finally {
+      setUploadingThumb(false);
+      setThumbUploadProgress(null);
+    }
+  };
 
   useEffect(() => {
     if (isOpen && session) {
@@ -209,16 +261,54 @@ export function EditSessionModal({
 
               <div>
                 <label className="block text-xs font-medium text-neutral-300 mb-1">
-                  Thumbnail Image URL
+                  Thumbnail Image
                 </label>
-                <input
-                  type="text"
-                  value={thumbnailUrl}
-                  onChange={e => setThumbnailUrl(e.target.value)}
-                  disabled={saving}
-                  placeholder="https://..."
-                  className="w-full bg-neutral-900 border border-white/[0.08] rounded px-3 py-2 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-neutral-500"
-                />
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="text"
+                      value={thumbnailUrl}
+                      onChange={e => setThumbnailUrl(e.target.value)}
+                      disabled={saving || uploadingThumb}
+                      placeholder="https://... or upload an image"
+                      className="flex-1 bg-neutral-900 border border-white/[0.08] rounded px-3 py-2 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-neutral-500"
+                    />
+                    <input
+                      ref={thumbInputRef}
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={e => {
+                        const file = e.target.files?.[0];
+                        if (file) handleThumbUpload(file);
+                      }}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => thumbInputRef.current?.click()}
+                      disabled={saving || uploadingThumb}
+                      className="px-2.5 py-2 rounded bg-neutral-800 hover:bg-neutral-700 border border-white/[0.08] text-xs text-white flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer disabled:opacity-50"
+                      title="Upload a thumbnail image file"
+                    >
+                      {uploadingThumb ? (
+                        <>
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                          <span>{thumbUploadProgress ?? 0}%</span>
+                        </>
+                      ) : (
+                        <>
+                          <Upload className="w-3.5 h-3.5" />
+                          <span>Upload</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                  {thumbnailUrl && (
+                    <div className="relative aspect-video w-full max-w-[220px] rounded-lg overflow-hidden border border-white/[0.08] bg-neutral-950">
+                      <img src={thumbnailUrl} alt="Thumbnail preview" className="w-full h-full object-cover" />
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
 
