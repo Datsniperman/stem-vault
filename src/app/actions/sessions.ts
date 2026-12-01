@@ -110,7 +110,7 @@ export async function getSessionById(id: string): Promise<{
   const result = await pool.query(
     `SELECT id, title, description, thumbnail_url, video_asset_id, video_url,
             storage_provider, duration_seconds, presenter, tags,
-            published, view_count, created_at, updated_at
+            published, view_count, discord_message_id, discord_thread_id, created_at, updated_at
      FROM public.recorded_sessions
      WHERE id = $1
      LIMIT 1`,
@@ -168,6 +168,8 @@ export async function getSessionById(id: string): Promise<{
     tags: row.tags || [],
     published: row.published,
     view_count: row.view_count + 1,
+    discord_message_id: row.discord_message_id || null,
+    discord_thread_id: row.discord_thread_id || null,
     created_at: row.created_at ? new Date(row.created_at).toISOString() : '',
     updated_at: row.updated_at ? new Date(row.updated_at).toISOString() : '',
   };

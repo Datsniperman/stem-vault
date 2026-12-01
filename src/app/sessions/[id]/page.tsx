@@ -21,6 +21,7 @@ import {
   ShieldCheck,
   Pencil,
   Trash2,
+  MessageSquare,
 } from 'lucide-react';
 
 export default function SessionDetailPage() {
@@ -37,7 +38,24 @@ export default function SessionDetailPage() {
   const [error, setError] = useState<string | null>(null);
   const [isEditOpen, setIsEditOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [publishingDiscord, setPublishingDiscord] = useState(false);
   const isAdmin = profile?.role === 'admin' || user?.role === 'admin';
+
+  const handlePublishDiscord = async () => {
+    if (!session) return;
+    setPublishingDiscord(true);
+    try {
+      const res = await fetch(`/api/sessions/${session.id}/publish?force=true`, { method: 'POST' });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to publish to Discord');
+      setSession({ ...session, discord_message_id: data.messageId, discord_thread_id: data.threadId });
+      alert('Successfully announced session and created discussion thread in Discord!');
+    } catch (err: any) {
+      alert(err.message || 'Error publishing to Discord');
+    } finally {
+      setPublishingDiscord(false);
+    }
+  };
 
   useEffect(() => {
     if (!id) return;
@@ -210,7 +228,32 @@ export default function SessionDetailPage() {
                   {session?.title}
                 </h1>
                 {isAdmin && (
-                  <div className="flex items-center gap-2 shrink-0 self-start sm:self-auto">
+                  <div className="flex flex-wrap items-center gap-2 shrink-0 self-start sm:self-auto">
+                    <button
+                      onClick={handlePublishDiscord}
+                      disabled={publishingDiscord}
+                      className="text-xs text-emerald-400 hover:text-emerald-300 bg-emerald-950/40 hover:bg-emerald-900/50 border border-emerald-800/80 px-3 py-1.5 rounded transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer"
+                      title="Post or re-post this session and discussion thread to Discord"
+                    >
+                      {publishingDiscord ? (
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      ) : (
+                        <MessageSquare className="w-3.5 h-3.5" />
+                      )}
+                      <span>{session?.discord_message_id ? 'Re-publish to Discord' : 'Publish to Discord'}</span>
+                    </button>
+                    {session?.discord_thread_id && (
+                      <a
+                        href={`https://discord.com/channels/${process.env.NEXT_PUBLIC_DISCORD_GUILD_ID || '1488266305743360252'}/${session.discord_thread_id}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs text-neutral-300 hover:text-white bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 px-3 py-1.5 rounded transition-colors flex items-center gap-1.5 shadow-xs"
+                        title="Open Discord discussion thread"
+                      >
+                        <MessageSquare className="w-3.5 h-3.5 text-neutral-400" />
+                        <span>Discord Thread</span>
+                      </a>
+                    )}
                     <button
                       onClick={() => setIsEditOpen(true)}
                       className="text-xs text-neutral-300 hover:text-white bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 px-3 py-1.5 rounded transition-colors flex items-center gap-1.5 shadow-xs"

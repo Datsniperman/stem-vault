@@ -13,6 +13,8 @@ export interface RecordedSession {
   tags: string[];
   published: boolean;
   view_count: number;
+  discord_message_id?: string | null;
+  discord_thread_id?: string | null;
   created_at: string;
   updated_at: string;
 }
