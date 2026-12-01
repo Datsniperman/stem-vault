@@ -74,7 +74,7 @@ export function UploadSessionModal({ isOpen, onClose, onSuccess }: UploadSession
     file: File,
     folder: string,
     onProgress: (percent: number) => void
-  ): Promise<string> => {
+  ): Promise<{ key: string; publicUrl: string }> => {
     const resolvedContentType =
       file.type ||
       (file.name.toLowerCase().endsWith('.mkv') ? 'video/x-matroska' : 'application/octet-stream');
@@ -94,9 +94,9 @@ export function UploadSessionModal({ isOpen, onClose, onSuccess }: UploadSession
       throw new Error(data?.error || 'Failed to prepare cloud upload');
     }
 
-    const { uploadUrl, publicUrl } = await presignRes.json();
+    const { uploadUrl, key, publicUrl } = await presignRes.json();
 
-    return new Promise((resolve, reject) => {
+    await new Promise<void>((resolve, reject) => {
       const xhr = new XMLHttpRequest();
       activeXhrRef.current = xhr;
       xhr.open('PUT', uploadUrl, true);
@@ -112,7 +112,7 @@ export function UploadSessionModal({ isOpen, onClose, onSuccess }: UploadSession
       xhr.onload = () => {
         activeXhrRef.current = null;
         if (xhr.status >= 200 && xhr.status < 300) {
-          resolve(publicUrl);
+          resolve();
         } else {
           try {
             const errJson = JSON.parse(xhr.responseText);
@@ -135,6 +135,45 @@ export function UploadSessionModal({ isOpen, onClose, onSuccess }: UploadSession
 
       xhr.send(file);
     });
+
+    return { key, publicUrl };
+  };
+
+  const convertToMp4 = async (
+    key: string,
+    publicUrl: string
+  ): Promise<{ publicUrl: string; durationSeconds?: number | null }> => {
+    const startRes = await fetch('/api/sessions/convert-mp4', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ key, publicUrl }),
+    });
+
+    if (!startRes.ok) {
+      const errData = await startRes.json().catch(() => null);
+      throw new Error(errData?.error || 'Failed to start MP4 conversion.');
+    }
+
+    const { jobId } = await startRes.json();
+
+    while (true) {
+      await new Promise((r) => setTimeout(r, 2000));
+      const statusRes = await fetch(`/api/sessions/convert-mp4?jobId=${encodeURIComponent(jobId)}`);
+      if (!statusRes.ok) {
+        const errData = await statusRes.json().catch(() => null);
+        throw new Error(errData?.error || 'Failed to check MP4 conversion progress.');
+      }
+      const job = await statusRes.json();
+      if (job.stage) {
+        setStatusMessage(job.stage);
+      }
+      if (job.status === 'done' && job.publicUrl) {
+        return { publicUrl: job.publicUrl, durationSeconds: job.durationSeconds };
+      }
+      if (job.status === 'error') {
+        throw new Error(job.error || 'MP4 conversion failed.');
+      }
+    }
   };
 
   const handleVideoSelect = (file: File) => {
@@ -187,23 +226,39 @@ export function UploadSessionModal({ isOpen, onClose, onSuccess }: UploadSession
     try {
       let finalVideoUrl = uploadedVideoUrl;
       let finalThumbUrl = uploadedThumbUrl;
+      let resolvedDuration = videoDuration;
 
-      // 1. Upload Video if not yet uploaded
+      // 1. Upload Video if not yet uploaded (and auto-convert non-MP4 to MP4)
       if (videoFile && !finalVideoUrl) {
+        const isMp4 = videoFile.name.toLowerCase().endsWith('.mp4');
+        const targetFolder = isMp4 ? 'sessions' : 'sessions-raw';
         setStatusMessage('Uploading video to Cloudflare storage...');
-        finalVideoUrl = await uploadToStorage(videoFile, 'sessions', (percent) => {
+        const uploaded = await uploadToStorage(videoFile, targetFolder, (percent) => {
           setVideoUploadProgress(percent);
           setStatusMessage(`Uploading video: ${percent}%`);
         });
+
+        if (!isMp4) {
+          setStatusMessage('Converting video to MP4...');
+          const converted = await convertToMp4(uploaded.key, uploaded.publicUrl);
+          finalVideoUrl = converted.publicUrl;
+          if (!resolvedDuration && converted.durationSeconds) {
+            resolvedDuration = converted.durationSeconds;
+            setVideoDuration(converted.durationSeconds);
+          }
+        } else {
+          finalVideoUrl = uploaded.publicUrl;
+        }
         setUploadedVideoUrl(finalVideoUrl);
       }
 
       // 2. Upload Thumbnail if provided
       if (thumbFile && !finalThumbUrl) {
         setStatusMessage('Uploading thumbnail image...');
-        finalThumbUrl = await uploadToStorage(thumbFile, 'thumbnails', (percent) => {
+        const uploadedThumb = await uploadToStorage(thumbFile, 'thumbnails', (percent) => {
           setThumbUploadProgress(percent);
         });
+        finalThumbUrl = uploadedThumb.publicUrl;
         setUploadedThumbUrl(finalThumbUrl);
       }
 
@@ -213,7 +268,7 @@ export function UploadSessionModal({ isOpen, onClose, onSuccess }: UploadSession
         title: title.trim(),
         description: description.trim() || undefined,
         presenter: presenter.trim() || undefined,
-        duration_seconds: videoDuration || undefined,
+        duration_seconds: resolvedDuration || undefined,
         storage_provider: 'hls',
         video_asset_id: finalVideoUrl!,
         video_url: finalVideoUrl!,
