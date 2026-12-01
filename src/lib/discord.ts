@@ -192,11 +192,6 @@ export async function announceSession(payload: SessionAnnouncementPayload): Prom
     if (durationText) {
       fields.push({ name: 'Duration', value: durationText, inline: true });
     }
-    fields.push({
-      name: 'Access',
-      value: payload.requiredTier ? `${payload.requiredTier} Members` : 'All Access Members',
-      inline: true,
-    });
     fields.push({ name: 'Uploaded by', value: engineerMention, inline: true });
 
     const descParts: string[] = [];
