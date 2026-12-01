@@ -13,6 +13,7 @@ function getDiscordClient(): REST {
 export const GUILD_ID = (process.env.DISCORD_GUILD_ID || '').trim().replace(/^["']|["']$/g, '');
 export const MULTITRACK_CHANNEL_ID = (process.env.DISCORD_MULTITRACKS_CHANNEL_ID || '1565366257996275847').trim().replace(/^["']|["']$/g, '');
 export const MIXES_CHANNEL_ID = (process.env.DISCORD_MIXES_CHANNEL_ID || '1566216856115609610').trim().replace(/^["']|["']$/g, '');
+export const SESSIONS_CHANNEL_ID = (process.env.DISCORD_SESSIONS_CHANNEL_ID || '1577150803024678982').trim().replace(/^["']|["']$/g, '');
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.mixingvault.com').trim().replace(/\/+$/, '').replace(/^["']|["']$/g, '');
 
 export interface StemAnnouncementPayload {
@@ -139,6 +140,132 @@ export async function announceMultitrack(payload: StemAnnouncementPayload): Prom
     };
   } catch (error: any) {
     console.error('[Discord] Error in announceMultitrack:', error);
+    return { messageId: null, threadId: null };
+  }
+}
+
+export interface SessionAnnouncementPayload {
+  sessionId: string;
+  title: string;
+  description?: string | null;
+  presenter?: string | null;
+  durationSeconds?: number | null;
+  thumbnailUrl?: string | null;
+  requiredTier?: string | null;
+  uploaderHandle: string;
+  discordId?: string | null;
+}
+
+function formatSessionDuration(seconds?: number | null): string | null {
+  if (!seconds || seconds <= 0) return null;
+  const hrs = Math.floor(seconds / 3600);
+  const mins = Math.floor((seconds % 3600) / 60);
+  const secs = Math.floor(seconds % 60);
+  if (hrs > 0) {
+    return `${hrs}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  }
+  return `${mins}:${String(secs).padStart(2, '0')}`;
+}
+
+export async function announceSession(payload: SessionAnnouncementPayload): Promise<{
+  messageId: string | null;
+  threadId: string | null;
+}> {
+  const token = (process.env.DISCORD_BOT_TOKEN || '').trim().replace(/^["']|["']$/g, '');
+  const channelId = (process.env.DISCORD_SESSIONS_CHANNEL_ID || SESSIONS_CHANNEL_ID || '1577150803024678982').trim().replace(/^["']|["']$/g, '');
+
+  if (!token || !channelId) {
+    console.warn('[Discord] Bot token or sessions channel ID not set. Skipping Discord session announcement.');
+    return { messageId: null, threadId: null };
+  }
+
+  const client = getDiscordClient();
+  const engineerMention = payload.discordId ? `<@${payload.discordId}>` : `**${payload.uploaderHandle}**`;
+  const sessionUrl = `${SITE_URL}/sessions/${payload.sessionId}`;
+
+  try {
+    const fields: any[] = [];
+    if (payload.presenter) {
+      fields.push({ name: 'Presenter', value: payload.presenter, inline: true });
+    }
+    const durationText = formatSessionDuration(payload.durationSeconds);
+    if (durationText) {
+      fields.push({ name: 'Duration', value: durationText, inline: true });
+    }
+    fields.push({
+      name: 'Access',
+      value: payload.requiredTier ? `${payload.requiredTier} Members` : 'All Access Members',
+      inline: true,
+    });
+    fields.push({ name: 'Uploaded by', value: engineerMention, inline: true });
+
+    const descParts: string[] = [];
+    if (payload.description && payload.description.trim()) {
+      const trimmed = payload.description.trim();
+      descParts.push(trimmed.length > 350 ? `${trimmed.slice(0, 347)}...` : trimmed);
+    }
+
+    const embed: any = {
+      title: `Session: ${payload.title}`,
+      url: sessionUrl,
+      description: descParts.length > 0 ? descParts.join('\n\n') : `New recorded session uploaded by ${engineerMention}.`,
+      color: 0x10b981,
+      fields,
+      footer: { text: 'The Mixing Vault - Watch the session and join the discussion!' },
+    };
+
+    if (payload.thumbnailUrl && /^https?:\/\//i.test(payload.thumbnailUrl)) {
+      embed.image = { url: payload.thumbnailUrl };
+    }
+
+    // 1. Post Embed with Link Button to sessions channel (1577150803024678982)
+    const message = (await client.post(Routes.channelMessages(channelId), {
+      body: {
+        content: 'New Recorded Session:',
+        embeds: [embed],
+        components: [
+          {
+            type: 1,
+            components: [
+              {
+                type: 2,
+                style: 5,
+                label: 'Watch on Mixing Vault',
+                url: sessionUrl,
+              },
+            ],
+          },
+        ],
+      },
+    })) as { id: string };
+
+    // 2. Start a Public Discussion Thread under that announcement
+    let threadId = message.id;
+    try {
+      const thread = (await client.post(Routes.threads(channelId, message.id), {
+        body: {
+          name: `Session Discussion: ${payload.title}`.slice(0, 100),
+          auto_archive_duration: 10080, // 7 days
+        },
+      })) as { id: string };
+      threadId = thread.id;
+
+      // 3. Post a Welcome/Instruction message inside the new thread
+      await client.post(Routes.channelMessages(thread.id), {
+        body: {
+          content: `Welcome to the discussion thread for **${payload.title}**!\nShare your thoughts, ask questions, and discuss techniques from this session here.`,
+        },
+      });
+    } catch (threadErr: any) {
+      console.warn('[Discord] Could not spawn thread under session announcement:', threadErr?.message);
+    }
+
+    return {
+      messageId: message.id,
+      threadId,
+    };
+  } catch (error: any) {
+    console.error('[Discord] Error in announceSession:', error);
     return { messageId: null, threadId: null };
   }
 }
