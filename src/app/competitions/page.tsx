@@ -10,7 +10,7 @@ import { Header } from '@/components/Header';
 import { getDbPool } from '@/lib/db/pool';
 import { Competition } from '@/types';
 import { FluidOrb } from '@/components/ui/fluid-orb';
-import { GlassButton, GlassCard } from '@/components/liquid-glass';
+import { GlassCard, GlassLayer } from '@/components/liquid-glass';
 
 export const dynamic = 'force-dynamic';
 
@@ -114,18 +114,15 @@ export default async function CompetitionsPage() {
                 </span>
               </div>
 
-              <GlassButton
-                asChild
-                material="tinted"
-                size="md"
-                icon={<ArrowRight className="w-3.5 h-3.5" />}
-                iconPosition="end"
-                className="bg-white text-black shadow-md"
+              <Link
+                href={`/competitions/${competition.slug || competition.id}`}
+                data-glass-host=""
+                className="relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full font-semibold whitespace-nowrap select-none h-10 gap-2 px-5 text-xs bg-white text-black shadow-md hover:scale-[1.02] transition-transform"
               >
-                <Link href={`/competitions/${competition.slug || competition.id}`}>
-                  Enter Competition
-                </Link>
-              </GlassButton>
+                <GlassLayer material="tinted" />
+                <span className="relative z-10">Enter Competition</span>
+                <ArrowRight className="relative z-10 w-3.5 h-3.5" />
+              </Link>
             </div>
           </GlassCard>
         ) : (
