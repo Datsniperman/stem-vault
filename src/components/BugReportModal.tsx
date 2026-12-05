@@ -47,7 +47,7 @@ export function BugReportModal({ isOpen, onClose }: BugReportModalProps) {
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs animate-[fade-in_0.15s_ease-out]"
       onClick={e => { if (e.target === e.currentTarget) onClose(); }}
     >
-      <div className="bg-[#121212] border border-neutral-800 rounded-lg w-full max-w-md shadow-2xl overflow-hidden text-xs">
+      <div className="liquid-card border border-neutral-800 rounded-lg w-full max-w-md shadow-2xl overflow-hidden text-xs">
         {/* Header */}
         <div className="px-5 py-4 border-b border-neutral-800 flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -70,7 +70,7 @@ export function BugReportModal({ isOpen, onClose }: BugReportModalProps) {
               value={contactInfo}
               onChange={e => setContactInfo(e.target.value)}
               placeholder="e.g. handle or user@email.com"
-              className="w-full bg-[#0d0d0e] border border-neutral-800 rounded px-3 py-1.5 text-xs text-neutral-200 focus:outline-none focus:border-neutral-500"
+              className="w-full  border border-neutral-800 rounded px-3 py-1.5 text-xs text-neutral-200 focus:outline-none focus:border-neutral-500"
             />
           </div>
 
@@ -84,7 +84,7 @@ export function BugReportModal({ isOpen, onClose }: BugReportModalProps) {
               value={description}
               onChange={e => setDescription(e.target.value)}
               placeholder="Steps to reproduce, bot feedback, or questions..."
-              className="w-full bg-[#0d0d0e] border border-neutral-800 rounded px-3 py-2 text-xs text-neutral-200 focus:outline-none focus:border-neutral-500 resize-none"
+              className="w-full  border border-neutral-800 rounded px-3 py-2 text-xs text-neutral-200 focus:outline-none focus:border-neutral-500 resize-none"
             />
           </div>
 

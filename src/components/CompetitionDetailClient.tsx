@@ -154,7 +154,7 @@ export function CompetitionDetailClient({
   const isChristmas = competition.slug === 'christmas' || competition.title.toLowerCase().includes('christmas');
 
   return (
-    <div className="min-h-screen bg-[#0d0d0e] text-neutral-100 pb-24">
+    <div className="min-h-screen  text-neutral-100 pb-24">
       <Header />
 
       {/* Top Breadcrumb & Status */}
@@ -181,7 +181,7 @@ export function CompetitionDetailClient({
 
       {/* Hero Banner */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-3">
-        <div className="relative overflow-hidden rounded-[32px] border border-white/[0.08] bg-[#121215]/80 backdrop-blur-xl p-8 sm:p-10 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.7)] space-y-4">
+        <div className="relative overflow-hidden rounded-[32px] border border-white/[0.08] liquid-surface p-8 sm:p-10 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.7)] space-y-4">
           <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-neutral-300">
               <Trophy className="w-3.5 h-3.5 text-neutral-400" />
@@ -220,7 +220,7 @@ export function CompetitionDetailClient({
 
         {/* Early Access Alert Banner */}
         {userState.isEarlyAccessActive && (
-          <div className="p-4 rounded-xl border border-white/[0.08] bg-[#121212] text-xs sm:text-sm text-neutral-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="p-4 rounded-xl border border-white/[0.08] liquid-card text-xs sm:text-sm text-neutral-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-start gap-3">
               <Sparkles className="w-4 h-4 text-neutral-400 shrink-0 mt-0.5" />
               <div>
@@ -349,7 +349,7 @@ export function CompetitionDetailClient({
 
                 {/* Submitted Audio Player */}
                 {userState.submission && (
-                  <div className="bg-[#121212] border border-white/[0.08] rounded-lg p-4 space-y-3">
+                  <div className="liquid-card border border-white/[0.08] rounded-lg p-4 space-y-3">
                     <div className="flex items-center justify-between text-xs font-mono text-neutral-400">
                       <span className="flex items-center gap-1.5 text-neutral-200">
                         <FileAudio className="w-3.5 h-3.5 text-neutral-400" />

@@ -31,7 +31,7 @@ export function CookieConsentBanner() {
 
   return (
     <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-50 animate-[fade-in_0.2s_ease-out]">
-      <div className="bg-[#121212] border border-neutral-800 rounded-lg p-4 shadow-2xl space-y-3">
+      <div className="liquid-card border border-neutral-800 rounded-lg p-4 shadow-2xl space-y-3">
         <div className="flex items-start gap-3">
           <div className="w-7 h-7 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center shrink-0 text-white">
             <Cookie className="w-3.5 h-3.5" />

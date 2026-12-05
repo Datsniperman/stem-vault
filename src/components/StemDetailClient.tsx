@@ -316,7 +316,7 @@ export function StemDetailClient({
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0d0d0e] text-neutral-200 pb-16">
+    <div className="min-h-screen flex flex-col  text-neutral-200 pb-16">
       <Header />
 
       {/* Top Breadcrumb */}
@@ -544,7 +544,7 @@ export function StemDetailClient({
               </div>
 
               {!user ? (
-                <div className="p-3 bg-[#121216] border border-white/[0.08] rounded space-y-2">
+                <div className="p-3 liquid-glass border border-white/[0.08] rounded space-y-2">
                   <p className="text-xs text-neutral-400">
                     Connect your Discord account to post your mix to the community and Discord feedback thread.
                   </p>
@@ -571,7 +571,7 @@ export function StemDetailClient({
                 </div>
               ) : (
                 <form onSubmit={handleMixSubmit} className="space-y-3 text-xs">
-                  <div className="bg-[#121216] px-2.5 py-1.5 rounded flex items-center justify-between text-[11px] text-neutral-400 border border-white/[0.08]">
+                  <div className="liquid-glass px-2.5 py-1.5 rounded flex items-center justify-between text-[11px] text-neutral-400 border border-white/[0.08]">
                     <span>Posting as: <strong className="text-white">{profile?.server_display_name || userHandle}</strong></span>
                     <span className="text-neutral-300 font-mono">● Verified</span>
                   </div>
@@ -584,7 +584,7 @@ export function StemDetailClient({
                       value={songName}
                       onChange={e => setSongName(e.target.value)}
                       placeholder="e.g. Goodness of God (Live Mix)"
-                      className="w-full bg-[#121216] border border-white/[0.08] rounded px-3 py-1.5 text-xs text-neutral-200 focus:outline-none focus:border-neutral-500"
+                      className="w-full liquid-glass border border-white/[0.08] rounded px-3 py-1.5 text-xs text-neutral-200 focus:outline-none focus:border-neutral-500"
                     />
                   </div>
 
@@ -597,7 +597,7 @@ export function StemDetailClient({
                         value={musicalKey}
                         onChange={e => setMusicalKey(e.target.value)}
                         placeholder="e.g. C Major"
-                        className="w-full bg-[#121216] border border-white/[0.08] rounded px-3 py-1.5 text-xs text-neutral-200 focus:outline-none focus:border-neutral-500"
+                        className="w-full liquid-glass border border-white/[0.08] rounded px-3 py-1.5 text-xs text-neutral-200 focus:outline-none focus:border-neutral-500"
                       />
                     </div>
                     <div>
@@ -610,7 +610,7 @@ export function StemDetailClient({
                         value={bpmInput}
                         onChange={e => setBpmInput(e.target.value)}
                         placeholder="72"
-                        className="w-full bg-[#121216] border border-white/[0.08] rounded px-3 py-1.5 text-xs text-neutral-200 focus:outline-none focus:border-neutral-500"
+                        className="w-full liquid-glass border border-white/[0.08] rounded px-3 py-1.5 text-xs text-neutral-200 focus:outline-none focus:border-neutral-500"
                       />
                     </div>
                   </div>
@@ -623,7 +623,7 @@ export function StemDetailClient({
                       value={mixUrl}
                       onChange={e => setMixUrl(e.target.value)}
                       placeholder="https://drive.google.com/..."
-                      className="w-full bg-[#121216] border border-white/[0.08] rounded px-3 py-1.5 text-xs text-neutral-200 focus:outline-none focus:border-neutral-500"
+                      className="w-full liquid-glass border border-white/[0.08] rounded px-3 py-1.5 text-xs text-neutral-200 focus:outline-none focus:border-neutral-500"
                     />
                   </div>
 
@@ -634,7 +634,7 @@ export function StemDetailClient({
                       onChange={e => setMixNotes(e.target.value)}
                       rows={2}
                       placeholder="Console, DAW, bus processing, questions..."
-                      className="w-full bg-[#121216] border border-white/[0.08] rounded px-3 py-1.5 text-xs text-neutral-200 focus:outline-none focus:border-neutral-500 resize-none"
+                      className="w-full liquid-glass border border-white/[0.08] rounded px-3 py-1.5 text-xs text-neutral-200 focus:outline-none focus:border-neutral-500 resize-none"
                     />
                   </div>
 
@@ -689,7 +689,7 @@ export function StemDetailClient({
                   </div>
 
                   {mix.description && (
-                    <p className="text-[11px] text-neutral-300 bg-[#121216] p-2 rounded border border-white/[0.08] font-mono text-[10px]">{mix.description}</p>
+                    <p className="text-[11px] text-neutral-300 liquid-glass p-2 rounded border border-white/[0.08] font-mono text-[10px]">{mix.description}</p>
                   )}
 
                   <a
@@ -783,7 +783,7 @@ export function StemDetailClient({
       {/* Mix Submission Success Modal */}
       {mixSuccessData?.isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs animate-[fade-in_0.15s_ease-out]">
-          <div className="bg-[#121216] border border-white/[0.08] rounded-lg w-full max-w-md shadow-2xl p-6 text-center space-y-4">
+          <div className="liquid-glass border border-white/[0.08] rounded-lg w-full max-w-md shadow-2xl p-6 text-center space-y-4">
             <div className="w-12 h-12 rounded-full bg-neutral-900 border border-neutral-700 flex items-center justify-center mx-auto text-white">
               <CheckCircle2 className="w-6 h-6" />
             </div>

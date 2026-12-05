@@ -10,7 +10,7 @@ export const metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="min-h-screen bg-[#0d0d0e] text-neutral-200 flex flex-col font-sans">
+    <div className="min-h-screen  text-neutral-200 flex flex-col font-sans">
       <Header />
 
       {/* Main Container */}
@@ -42,7 +42,7 @@ export default function PrivacyPolicyPage() {
               <span className="w-5 h-5 rounded bg-neutral-900 border border-white/[0.08] text-white flex items-center justify-center text-xs font-mono">1</span>
               Affirmative Disclosure: Zero Session Replay or Wiretapping
             </h2>
-            <div className="bg-[#0d0d0e] border border-white/[0.08] rounded-2xl p-4 text-xs space-y-2">
+            <div className=" border border-white/[0.08] rounded-2xl p-4 text-xs space-y-2">
               <div className="flex items-center gap-2 text-white font-semibold">
                 <EyeOff className="w-4 h-4 shrink-0 text-neutral-400" />
                 <span>Zero Invasive Session Recording (California CIPA Compliance)</span>
@@ -63,28 +63,28 @@ export default function PrivacyPolicyPage() {
               Categories of Information We Collect
             </h2>
             <div className="space-y-3 text-xs text-neutral-400 leading-relaxed">
-              <div className="bg-[#0d0d0e] border border-white/[0.08] rounded-2xl p-3.5 space-y-1">
+              <div className=" border border-white/[0.08] rounded-2xl p-3.5 space-y-1">
                 <p className="font-semibold text-white">A. Discord Account & Identity Data</p>
                 <p>
                   When you authenticate via Discord OAuth 2.0, we receive and store your public Discord User ID, username, global display name, server nickname, avatar URL, verified email address, and guild role affiliations. We do not access, view, or store Discord account passwords or private direct messages.
                 </p>
               </div>
 
-              <div className="bg-[#0d0d0e] border border-white/[0.08] rounded-2xl p-3.5 space-y-1">
+              <div className=" border border-white/[0.08] rounded-2xl p-3.5 space-y-1">
                 <p className="font-semibold text-white">B. Uploaded Content, Audio & Technical Metadata</p>
                 <p>
                   When you upload or share multitrack archives, isolated audio stems, stereo mix entries, DAW session templates, or comments, we process and store the uploaded binary files, original filenames, file formats, duration, size metrics, song key, tempo (BPM), church/artist attribution, and descriptive notes.
                 </p>
               </div>
 
-              <div className="bg-[#0d0d0e] border border-white/[0.08] rounded-2xl p-3.5 space-y-1">
+              <div className=" border border-white/[0.08] rounded-2xl p-3.5 space-y-1">
                 <p className="font-semibold text-white">C. Network, Security & System Logs</p>
                 <p>
                   For infrastructure integrity, abuse prevention, and rate-limiting, our web application firewalls log IP addresses, browser user agents, request headers, and timestamps. These logs are maintained exclusively for security defense, DDoS mitigation, and diagnostic auditing.
                 </p>
               </div>
 
-              <div className="bg-[#0d0d0e] border border-white/[0.08] rounded-2xl p-3.5 space-y-1">
+              <div className=" border border-white/[0.08] rounded-2xl p-3.5 space-y-1">
                 <p className="font-semibold text-white">D. Billing & Subscription Records</p>
                 <p>
                   Subscription transactions (such as Plus and Premium tier memberships) are processed through accredited PCI-DSS compliant payment gateways (such as LaunchPass, Stripe, or Discord). We do not collect or store full credit card numbers or financial account details on our servers.
@@ -113,7 +113,7 @@ export default function PrivacyPolicyPage() {
               <span className="w-5 h-5 rounded bg-neutral-900 border border-white/[0.08] text-white flex items-center justify-center text-xs font-mono">4</span>
               Data Storage, Cloud Infrastructure & Retention
             </h2>
-            <div className="bg-[#0d0d0e] border border-white/[0.08] rounded-2xl p-4 text-xs space-y-2 leading-relaxed">
+            <div className=" border border-white/[0.08] rounded-2xl p-4 text-xs space-y-2 leading-relaxed">
               <p className="text-neutral-300">
                 User accounts and database records are housed in secure, isolated PostgreSQL databases. Audio stems, bundled ZIP archives, and uploaded mix entries are distributed and protected across high-durability Cloudflare R2 object storage with Transport Layer Security (TLS 1.3) encryption in transit and AES-256 encryption at rest.
               </p>
@@ -140,7 +140,7 @@ export default function PrivacyPolicyPage() {
               <span className="w-5 h-5 rounded bg-neutral-900 border border-white/[0.08] text-white flex items-center justify-center text-xs font-mono">6</span>
               Children&apos;s Online Privacy (Strict 13+ Age Gate)
             </h2>
-            <div className="bg-[#0d0d0e] border border-white/[0.08] rounded-2xl p-4 text-xs space-y-2">
+            <div className=" border border-white/[0.08] rounded-2xl p-4 text-xs space-y-2">
               <p className="text-neutral-300 leading-relaxed">
                 The Service is strictly restricted to individuals who are at least thirteen (13) years of age (or sixteen in jurisdictions where required by local statute). In accordance with the Children&apos;s Online Privacy Protection Act (COPPA, 15 U.S.C. §§ 6501-6506), we do not knowingly collect, solicit, or maintain personal information from minors under 13.
               </p>
@@ -177,7 +177,7 @@ export default function PrivacyPolicyPage() {
               <span className="w-5 h-5 rounded bg-neutral-900 border border-white/[0.08] text-white flex items-center justify-center text-xs font-mono">8</span>
               Platform Ownership, Executive Authority & Content Distribution Rights
             </h2>
-            <div className="bg-[#0d0d0e] border border-white/[0.08]/80 rounded-2xl p-4 text-xs text-neutral-400 space-y-3 leading-relaxed">
+            <div className=" border border-white/[0.08]/80 rounded-2xl p-4 text-xs text-neutral-400 space-y-3 leading-relaxed">
               <p>
                 <strong className="text-neutral-200">Sole Platform Ownership & Executive Authority:</strong> The website, platform, underlying software codebase, architecture, design assets, branding, and related services are the sole and exclusive proprietary property of the site owner and operator. The site owner retains full, absolute, and unreviewable executive authority and discretion over all operational, administrative, editorial, membership, and content decisions. This includes the unilateral right to approve, reject, reclassify, modify, feature, restrict, or remove any content, multitrack, mix, plugin chain, or user account at any time and for any reason without prior notice or liability.
               </p>
@@ -196,7 +196,7 @@ export default function PrivacyPolicyPage() {
               <span className="w-5 h-5 rounded bg-neutral-900 border border-white/[0.08] text-white flex items-center justify-center text-xs font-mono">9</span>
               Contact Information & Communications
             </h2>
-            <div className="bg-[#0d0d0e] border border-white/[0.08] rounded-2xl p-4 text-xs text-neutral-400 space-y-1 font-mono">
+            <div className=" border border-white/[0.08] rounded-2xl p-4 text-xs text-neutral-400 space-y-1 font-mono">
               <p><strong className="text-white">Platform Owner & Operator:</strong> The Mixing Vault / Tyler Kerpsack All Access</p>
               <p><strong className="text-white">Lead Administrator:</strong> Connor Brown</p>
               <p><strong className="text-white">Privacy Inquiries:</strong> <a href="mailto:privacy@mixingvault.com" className="text-white underline">privacy@mixingvault.com</a></p>

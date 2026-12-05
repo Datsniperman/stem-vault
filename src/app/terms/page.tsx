@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function TermsOfServicePage() {
   return (
-    <div className="min-h-screen bg-[#0d0d0e] text-neutral-200 flex flex-col font-sans">
+    <div className="min-h-screen  text-neutral-200 flex flex-col font-sans">
       <Header />
 
       {/* Main Container */}
@@ -41,7 +41,7 @@ export default function TermsOfServicePage() {
               <span className="w-5 h-5 rounded bg-neutral-900 border border-white/[0.08] text-white flex items-center justify-center text-xs font-mono">1</span>
               Eligibility & Mandatory Age Gate (13+ Requirement)
             </h2>
-            <div className="bg-[#0d0d0e] border border-white/[0.08] rounded-2xl p-4 text-xs space-y-2">
+            <div className=" border border-white/[0.08] rounded-2xl p-4 text-xs space-y-2">
               <div className="flex items-center gap-2 text-white font-semibold">
                 <AlertTriangle className="w-4 h-4 shrink-0 text-neutral-400" />
                 <span>Strict Minimum Age Requirement (COPPA & GDPR Compliance)</span>
@@ -77,7 +77,7 @@ export default function TermsOfServicePage() {
               <span className="w-5 h-5 rounded bg-neutral-900 border border-white/[0.08] text-white flex items-center justify-center text-xs font-mono">3</span>
               User Submissions, Educational Use & Copyright Warranties
             </h2>
-            <div className="bg-[#0d0d0e] border border-white/[0.08] rounded-2xl p-4 text-xs space-y-3">
+            <div className=" border border-white/[0.08] rounded-2xl p-4 text-xs space-y-3">
               <p className="text-neutral-300 leading-relaxed">
                 The Mixing Vault is an educational, non-commercial peer-mixing practice exchange. Every user submitting multitrack stems, audio mixes, or DAW templates represents and warrants that:
               </p>
@@ -107,7 +107,7 @@ export default function TermsOfServicePage() {
               <span className="w-5 h-5 rounded bg-neutral-900 border border-white/[0.08] text-white flex items-center justify-center text-xs font-mono">4</span>
               Subscriptions, Renewal Terms & Cancellation (FTC ROSCA / California ARL)
             </h2>
-            <div className="bg-[#0d0d0e] border border-white/[0.08] rounded-2xl p-4 text-xs space-y-3">
+            <div className=" border border-white/[0.08] rounded-2xl p-4 text-xs space-y-3">
               <div className="flex items-center gap-2 text-white font-semibold">
                 <RefreshCw className="w-4 h-4 text-neutral-400" />
                 <span>Automatic Renewal & Billing Terms</span>
@@ -138,7 +138,7 @@ export default function TermsOfServicePage() {
               <span className="w-5 h-5 rounded bg-neutral-900 border border-white/[0.08] text-white flex items-center justify-center text-xs font-mono">5</span>
               Disclaimer of Warranties & Limitation of Liability
             </h2>
-            <div className="bg-[#0d0d0e] border border-white/[0.08] rounded-2xl p-4 text-xs text-neutral-400 space-y-2 leading-relaxed">
+            <div className=" border border-white/[0.08] rounded-2xl p-4 text-xs text-neutral-400 space-y-2 leading-relaxed">
               <p className="uppercase text-[11px] font-mono font-bold text-neutral-200">Provided &quot;AS IS&quot; and &quot;AS AVAILABLE&quot;</p>
               <p>
                 THE SERVICE, INCLUDING ALL MULTITRACKS, MIXES, SOFTWARE, AND DISCORD INTEGRATIONS, IS PROVIDED ON AN &quot;AS IS&quot; AND &quot;AS AVAILABLE&quot; BASIS WITHOUT WARRANTIES OF ANY KIND, WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
@@ -155,7 +155,7 @@ export default function TermsOfServicePage() {
               <span className="w-5 h-5 rounded bg-neutral-900 border border-white/[0.08] text-white flex items-center justify-center text-xs font-mono">6</span>
               Platform Ownership, Executive Authority & Content Distribution Rights
             </h2>
-            <div className="bg-[#0d0d0e] border border-white/[0.08] rounded-2xl p-4 text-xs text-neutral-400 space-y-3 leading-relaxed">
+            <div className=" border border-white/[0.08] rounded-2xl p-4 text-xs text-neutral-400 space-y-3 leading-relaxed">
               <p>
                 <strong className="text-white">Sole Ownership & Executive Authority:</strong> The site owner and operator retain exclusive, complete ownership of The Mixing Vault platform, brand, codebase, system features, and infrastructure. The site owner holds absolute and final executive authority over all aspects of the service, including without limitation the unilateral right to make all operational, technical, administrative, and editorial determinations, and the right to add, alter, reclassify, or remove any content, multitrack, mix, feature, or user account at any time at their sole discretion.
               </p>
@@ -174,7 +174,7 @@ export default function TermsOfServicePage() {
               <span className="w-5 h-5 rounded bg-neutral-900 border border-white/[0.08] text-white flex items-center justify-center text-xs font-mono">7</span>
               Contact & Inquiries
             </h2>
-            <div className="bg-[#0d0d0e] border border-white/[0.08] rounded-2xl p-4 text-xs text-neutral-400 space-y-1 font-mono">
+            <div className=" border border-white/[0.08] rounded-2xl p-4 text-xs text-neutral-400 space-y-1 font-mono">
               <p><strong className="text-white">Operator:</strong> Tyler Kerpsack All Access / The Mixing Vault</p>
               <p><strong className="text-white">Email:</strong> <a href="mailto:support@mixingvault.com" className="text-white underline">support@mixingvault.com</a> or <a href="mailto:connorwbrown07@gmail.com" className="text-white underline">connorwbrown07@gmail.com</a></p>
               <p><strong className="text-white">Physical Address:</strong> P.O. Box 412, Nashville, TN 37203, United States</p>

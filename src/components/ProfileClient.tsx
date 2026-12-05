@@ -53,7 +53,7 @@ export function ProfileClient({ profile, stems: initialStems }: ProfileClientPro
   const flaggedCount   = stems.filter(s => s.status === 'flagged').length;
 
   return (
-    <div className="min-h-screen bg-[#0d0d0e] text-neutral-200 pb-20">
+    <div className="min-h-screen  text-neutral-200 pb-20">
       <Header onStemAdded={() => {}} />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">
@@ -103,7 +103,7 @@ export function ProfileClient({ profile, stems: initialStems }: ProfileClientPro
           </h2>
 
           {stems.length === 0 ? (
-            <div className="bg-[#121212] border border-white/[0.08]/80 p-8 text-center rounded-lg text-xs text-neutral-400">
+            <div className="liquid-card border border-white/[0.08]/80 p-8 text-center rounded-lg text-xs text-neutral-400">
               No multitrack uploads yet. Use the &quot;Publish Stems&quot; button to upload your first session.
             </div>
           ) : (
@@ -202,7 +202,7 @@ export function ProfileClient({ profile, stems: initialStems }: ProfileClientPro
 
 function StatBox({ value, label }: { value: number; label: string }) {
   return (
-    <div className="text-center bg-[#0d0d0e] border border-white/[0.08] p-2.5 rounded">
+    <div className="text-center  border border-white/[0.08] p-2.5 rounded">
       <p className="text-lg font-mono font-semibold text-white">{value}</p>
       <p className="text-neutral-400 text-[10px] mt-0.5">{label}</p>
     </div>

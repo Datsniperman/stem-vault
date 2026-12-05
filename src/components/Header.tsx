@@ -30,7 +30,13 @@ import { SettingsModal } from './SettingsModal';
 import { BugReportModal } from './BugReportModal';
 import { UpdateLogsModal } from './UpdateLogsModal';
 import { DisclaimerModal } from './DisclaimerModal';
-import { GooeyNav } from '@/components/ui/gooey-nav';
+import {
+  GlassButton,
+  GlassCard,
+  GlassLayer,
+  GlassTabs,
+  type GlassTabOption,
+} from '@/components/liquid-glass';
 import Link from 'next/link';
 import { Stem } from '@/types';
 
@@ -38,15 +44,28 @@ interface HeaderProps {
   onStemAdded?: (stem: Stem) => void;
 }
 
-const NAV_ITEMS = [
-  { label: 'Multis', href: '/', icon: <Layers className="w-3.5 h-3.5" /> },
-  { label: 'Mixes', href: '/mixes', icon: <Music2 className="w-3.5 h-3.5" /> },
-  { label: 'Plugin Chains', href: '/plugin-chains', icon: <Sliders className="w-3.5 h-3.5" /> },
-  { label: 'Competitions', href: '/competitions', icon: <Trophy className="w-3.5 h-3.5" /> },
-  { label: 'Sessions', href: '/sessions', icon: <Video className="w-3.5 h-3.5" /> },
-  { label: 'DAW Converter', href: '/daw-converter', icon: <FileArchive className="w-3.5 h-3.5" /> },
-  { label: 'Membership', href: '/membership', icon: <Sparkles className="w-3.5 h-3.5 text-amber-400" /> },
+const NAV_OPTIONS: readonly GlassTabOption<string>[] = [
+  { value: '/', label: 'Multis', icon: <Layers className="w-3.5 h-3.5" /> },
+  { value: '/mixes', label: 'Mixes', icon: <Music2 className="w-3.5 h-3.5" /> },
+  { value: '/plugin-chains', label: 'Chains', icon: <Sliders className="w-3.5 h-3.5" /> },
+  { value: '/competitions', label: 'Compete', icon: <Trophy className="w-3.5 h-3.5" /> },
+  { value: '/sessions', label: 'Sessions', icon: <Video className="w-3.5 h-3.5" /> },
+  { value: '/daw-converter', label: 'DAW', icon: <FileArchive className="w-3.5 h-3.5" /> },
+  { value: '/membership', label: 'Pro', icon: <Sparkles className="w-3.5 h-3.5 text-amber-400" /> },
 ];
+
+function resolveActiveTab(pathname: string): string {
+  if (pathname === '/' || pathname.startsWith('/multis') || pathname.startsWith('/stems')) {
+    return '/';
+  }
+  if (pathname.startsWith('/mixes')) return '/mixes';
+  if (pathname.startsWith('/plugin-chains')) return '/plugin-chains';
+  if (pathname.startsWith('/competitions') || pathname.startsWith('/comp')) return '/competitions';
+  if (pathname.startsWith('/sessions')) return '/sessions';
+  if (pathname.startsWith('/daw-converter')) return '/daw-converter';
+  if (pathname.startsWith('/membership')) return '/membership';
+  return '/';
+}
 
 export function Header({ onStemAdded }: HeaderProps) {
   const { user, profile, signOut } = useAuth();
@@ -120,6 +139,7 @@ export function Header({ onStemAdded }: HeaderProps) {
     user?.email?.split('@')[0] ||
     'Member';
   const initials = displayName.slice(0, 2).toUpperCase();
+  const activeTab = resolveActiveTab(pathname || '/');
 
   const handleAdminClick = () => {
     setAdminOpen(true);
@@ -134,184 +154,207 @@ export function Header({ onStemAdded }: HeaderProps) {
     <>
       <header className="sticky top-3 z-50 w-full px-3 sm:px-6 pointer-events-none">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-3 pointer-events-auto">
-
-          {/* Left Brand Capsule */}
+          {/* Left Brand Glass Capsule */}
           <Link
             href="/"
-            className="flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-[#141416]/90 hover:bg-[#1a1a1d] border border-white/[0.08] backdrop-blur-xl shadow-lg transition-all group shrink-0"
+            data-glass-host=""
+            className="relative inline-flex items-center gap-2.5 px-3.5 h-10 rounded-full border border-white/15 bg-white/10 backdrop-blur-xl text-white shadow-lg transition-transform hover:scale-[1.01] group shrink-0"
           >
-            <div className="w-6 h-6 rounded-full bg-white text-black flex items-center justify-center font-bold text-[10px] tracking-wider shadow-xs group-hover:scale-105 transition-transform">
+            <GlassLayer material="clear" tint={0.35} />
+            <div className="relative z-10 w-6 h-6 rounded-full bg-white text-black flex items-center justify-center font-bold text-[10px] tracking-wider shadow-xs">
               MV
             </div>
-            <div className="flex items-center gap-1.5">
-              <span className="text-xs font-semibold tracking-tight text-white group-hover:text-neutral-200 transition-colors">
+            <div className="relative z-10 flex items-center gap-1.5">
+              <span className="text-xs font-semibold tracking-tight text-white">
                 THE MIXING VAULT
               </span>
-              <span className="px-1.5 py-0.2 rounded-full text-[9px] font-mono font-medium bg-neutral-800/80 text-neutral-400 border border-white/[0.06]">
+              <span className="px-1.5 py-0.5 rounded-full text-[9px] font-mono font-semibold bg-sky-500/20 text-sky-200 border border-sky-400/30">
                 Beta
               </span>
             </div>
           </Link>
 
-          {/* Center: Rare UI GooeyNav */}
+          {/* Center: Liquid Glass Travelling Lens Navigation */}
           <div className="hidden lg:block">
-            <div className="rounded-full bg-[#141416]/85 border border-white/[0.08] p-1 backdrop-blur-xl shadow-xl">
-              <GooeyNav
-                items={NAV_ITEMS}
-                size="sm"
-                activeColor="#ffffff"
-                activeLabelColor="#000000"
-              />
-            </div>
+            <GlassTabs
+              aria-label="Primary Navigation"
+              options={NAV_OPTIONS}
+              value={activeTab}
+              onValueChange={(href) => router.push(href)}
+              size="sm"
+              highlightClassName="bg-white/20 border border-white/25"
+              className="border border-white/15 bg-black/35 backdrop-blur-2xl shadow-2xl"
+            />
           </div>
 
           {/* Right Action Cluster */}
           <div className="flex items-center gap-2 shrink-0">
             {user ? (
               <>
-                <button
+                <GlassButton
+                  material="tinted"
+                  size="sm"
                   onClick={() => setUploadMultiOpen(true)}
-                  className="bg-white hover:bg-neutral-200 text-black font-semibold text-xs px-3.5 py-2 rounded-full transition-all flex items-center gap-1.5 shadow-md hover:scale-[1.02] active:scale-[0.98]"
+                  icon={<Plus className="w-3.5 h-3.5" />}
+                  iconPosition="start"
+                  className="bg-white text-black h-9 px-3.5 shadow-lg"
                   title="Upload a new ZIP multitrack song"
                 >
-                  <Plus className="w-3.5 h-3.5" />
                   <span className="hidden sm:inline">Upload Multi</span>
-                </button>
+                </GlassButton>
 
                 {/* User Menu Capsule */}
                 <div className="relative">
-                  <button
-                    onClick={() => setDropdownOpen(d => !d)}
-                    className="flex items-center gap-2 bg-[#141416]/90 hover:bg-[#1a1a1d] border border-white/[0.08] px-3 py-1.5 rounded-full transition-all backdrop-blur-xl shadow-md text-left"
+                  <GlassButton
+                    material="clear"
+                    size="sm"
+                    onClick={() => setDropdownOpen((d) => !d)}
+                    className="h-9 px-3"
                   >
-                    <div className="w-5 h-5 rounded-full bg-neutral-800 border border-white/[0.1] text-neutral-200 flex items-center justify-center font-bold text-[9px]">
-                      {initials}
-                    </div>
-                    <span className="text-xs text-neutral-200 font-medium max-w-[100px] truncate hidden sm:inline">
-                      {displayName}
-                    </span>
-                    {isAdminUser && (
-                      <span className="text-[9px] font-mono px-1.5 py-0.2 rounded-full bg-white/10 text-white border border-white/20">
-                        Admin
+                    <span className="inline-flex items-center gap-2">
+                      <span className="w-5 h-5 rounded-full bg-white/15 border border-white/25 text-white flex items-center justify-center font-bold text-[9px]">
+                        {initials}
                       </span>
-                    )}
-                    <ChevronDown className="w-3 h-3 text-neutral-400" />
-                  </button>
+                      <span className="text-xs font-medium max-w-[100px] truncate hidden sm:inline">
+                        {displayName}
+                      </span>
+                      {isAdminUser && (
+                        <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-full bg-white/15 text-white border border-white/25">
+                          Admin
+                        </span>
+                      )}
+                      <ChevronDown className="w-3 h-3 opacity-70" />
+                    </span>
+                  </GlassButton>
 
-                  {/* Dropdown Menu */}
+                  {/* Liquid Glass Dropdown Menu */}
                   {dropdownOpen && (
                     <>
                       <div
                         className="fixed inset-0 z-40"
                         onClick={() => setDropdownOpen(false)}
                       />
-                      <div className="absolute right-0 top-full mt-2 w-56 bg-[#141416]/95 border border-white/[0.1] rounded-2xl shadow-2xl p-1.5 z-50 backdrop-blur-2xl text-xs animate-[fade-in_0.15s_ease-out]">
-                        <div className="px-3 py-2 border-b border-white/[0.08] mb-1">
-                          <p className="text-white font-medium truncate">{displayName}</p>
-                          <p className="text-[11px] text-neutral-400 truncate">{user.email}</p>
-                        </div>
+                      <div className="absolute right-0 top-full mt-2 w-56 z-50">
+                        <GlassCard
+                          blur={12}
+                          tint={0.72}
+                          className="rounded-2xl p-1.5 text-xs shadow-2xl"
+                        >
+                          <div className="px-3 py-2 border-b border-white/10 mb-1">
+                            <p className="text-white font-medium truncate">{displayName}</p>
+                            <p className="text-[11px] text-neutral-400 truncate">{user.email}</p>
+                          </div>
 
-                        <DropdownItem
-                          icon={<Layers className="w-3.5 h-3.5 text-neutral-400" />}
-                          label="Multis Catalog"
-                          onClick={() => {
-                            setDropdownOpen(false);
-                            router.push('/');
-                          }}
-                        />
-
-                        <DropdownItem
-                          icon={<Music2 className="w-3.5 h-3.5 text-neutral-400" />}
-                          label="Upload a Mix"
-                          onClick={() => {
-                            setDropdownOpen(false);
-                            setUploadMixOpen(true);
-                          }}
-                        />
-
-                        <DropdownItem
-                          icon={<Sliders className="w-3.5 h-3.5 text-neutral-400" />}
-                          label="Plugin Chains"
-                          onClick={() => {
-                            setDropdownOpen(false);
-                            router.push('/plugin-chains');
-                          }}
-                        />
-
-                        <DropdownItem
-                          icon={<User className="w-3.5 h-3.5 text-neutral-400" />}
-                          label="My Uploads"
-                          onClick={handleMySubmissionsClick}
-                        />
-
-                        <DropdownItem
-                          icon={<Sparkles className="w-3.5 h-3.5 text-amber-400" />}
-                          label="Membership Tiers"
-                          onClick={() => {
-                            setDropdownOpen(false);
-                            router.push('/membership');
-                          }}
-                        />
-
-                        {isAdminUser && (
                           <DropdownItem
-                            icon={<Shield className="w-3.5 h-3.5 text-neutral-200" />}
-                            label="Admin Center"
+                            icon={<Layers className="w-3.5 h-3.5 text-neutral-400" />}
+                            label="Multis Catalog"
                             onClick={() => {
                               setDropdownOpen(false);
-                              handleAdminClick();
+                              router.push('/');
                             }}
                           />
-                        )}
 
-                        <DropdownItem
-                          icon={<Settings className="w-3.5 h-3.5 text-neutral-400" />}
-                          label="Settings & Profile"
-                          onClick={() => {
-                            setDropdownOpen(false);
-                            setSettingsOpen(true);
-                          }}
-                        />
+                          <DropdownItem
+                            icon={<Music2 className="w-3.5 h-3.5 text-neutral-400" />}
+                            label="Upload a Mix"
+                            onClick={() => {
+                              setDropdownOpen(false);
+                              setUploadMixOpen(true);
+                            }}
+                          />
 
-                        <div className="my-1 border-t border-white/[0.08]" />
+                          <DropdownItem
+                            icon={<Sliders className="w-3.5 h-3.5 text-neutral-400" />}
+                            label="Plugin Chains"
+                            onClick={() => {
+                              setDropdownOpen(false);
+                              router.push('/plugin-chains');
+                            }}
+                          />
 
-                        <button
-                          onClick={() => {
-                            setDropdownOpen(false);
-                            signOut();
-                          }}
-                          className="w-full flex items-center gap-2 px-3 py-2 text-xs text-neutral-400 hover:text-white hover:bg-white/[0.06] rounded-xl transition-colors text-left"
-                        >
-                          <LogOut className="w-3.5 h-3.5" />
-                          <span>Disconnect</span>
-                        </button>
+                          <DropdownItem
+                            icon={<User className="w-3.5 h-3.5 text-neutral-400" />}
+                            label="My Uploads"
+                            onClick={handleMySubmissionsClick}
+                          />
+
+                          <DropdownItem
+                            icon={<Sparkles className="w-3.5 h-3.5 text-amber-400" />}
+                            label="Membership Tiers"
+                            onClick={() => {
+                              setDropdownOpen(false);
+                              router.push('/membership');
+                            }}
+                          />
+
+                          {isAdminUser && (
+                            <DropdownItem
+                              icon={<Shield className="w-3.5 h-3.5 text-neutral-200" />}
+                              label="Admin Center"
+                              onClick={() => {
+                                setDropdownOpen(false);
+                                handleAdminClick();
+                              }}
+                            />
+                          )}
+
+                          <DropdownItem
+                            icon={<Settings className="w-3.5 h-3.5 text-neutral-400" />}
+                            label="Settings & Profile"
+                            onClick={() => {
+                              setDropdownOpen(false);
+                              setSettingsOpen(true);
+                            }}
+                          />
+
+                          <div className="my-1 border-t border-white/10" />
+
+                          <button
+                            onClick={() => {
+                              setDropdownOpen(false);
+                              signOut();
+                            }}
+                            className="w-full flex items-center gap-2 px-3 py-2 text-xs text-neutral-300 hover:text-white hover:bg-white/10 rounded-xl transition-colors text-left"
+                          >
+                            <LogOut className="w-3.5 h-3.5" />
+                            <span>Disconnect</span>
+                          </button>
+                        </GlassCard>
                       </div>
                     </>
                   )}
                 </div>
               </>
             ) : (
-              <button
+              <GlassButton
+                material="clear"
+                size="sm"
                 onClick={() => setAuthOpen(true)}
-                className="bg-[#141416]/90 hover:bg-[#1a1a1d] text-neutral-200 hover:text-white border border-white/[0.08] font-medium text-xs px-4 py-2 rounded-full transition-all flex items-center gap-2 shadow-md backdrop-blur-xl"
+                className="h-9 px-4"
+                icon={
+                  <svg className="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24">
+                    <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
+                  </svg>
+                }
+                iconPosition="start"
               >
-                <svg className="w-3.5 h-3.5 fill-current shrink-0 text-neutral-400" viewBox="0 0 24 24">
-                  <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
-                </svg>
-                <span>Connect</span>
-              </button>
+                Connect
+              </GlassButton>
             )}
           </div>
         </div>
 
-        {/* Mobile Horizontal Subnav Pill */}
+        {/* Mobile Horizontal Liquid Glass Tabs */}
         <div className="lg:hidden mt-2 flex items-center justify-center pointer-events-auto">
-          <div className="rounded-full bg-[#141416]/90 border border-white/[0.08] p-1 backdrop-blur-xl shadow-lg max-w-full overflow-x-auto">
-            <GooeyNav
-              items={NAV_ITEMS}
-              size="xs"
-              activeColor="#ffffff"
-              activeLabelColor="#000000"
+          <div className="max-w-full overflow-x-auto rounded-full">
+            <GlassTabs
+              aria-label="Mobile Navigation"
+              options={NAV_OPTIONS}
+              value={activeTab}
+              onValueChange={(href) => router.push(href)}
+              size="sm"
+              highlightClassName="bg-white/20 border border-white/25"
+              className="border border-white/15 bg-black/40 backdrop-blur-2xl shadow-lg"
             />
           </div>
         </div>
@@ -356,7 +399,7 @@ function DropdownItem({
   return (
     <button
       onClick={onClick}
-      className="w-full flex items-center gap-2.5 px-3 py-2 text-xs text-neutral-300 hover:text-white hover:bg-white/[0.06] rounded-xl transition-colors text-left font-medium"
+      className="w-full flex items-center gap-2.5 px-3 py-2 text-xs text-neutral-200 hover:text-white hover:bg-white/10 rounded-xl transition-colors text-left font-medium"
     >
       {icon}
       <span>{label}</span>

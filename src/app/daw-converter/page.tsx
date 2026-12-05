@@ -9,12 +9,12 @@ import {
   Plus,
   Trash2,
   Sparkles,
-  Layers,
   CheckCircle2,
   FolderArchive,
 } from 'lucide-react';
 import { detectTrackCategory } from '@/lib/daw/colorMap';
 import { FluidOrb } from '@/components/ui/fluid-orb';
+import { GlassButton, GlassCard } from '@/components/liquid-glass';
 
 interface TrackItem {
   id: string;
@@ -108,7 +108,6 @@ export default function DawConverterPage() {
         throw new Error(data?.error || `Server returned HTTP ${res.status}`);
       }
 
-      // Trigger file download in browser
       const blob = await res.blob();
       const safeTitle = title.trim().replace(/[^a-zA-Z0-9_-]/g, '_');
       const ext = targetFormat === 'reaper' ? 'rpp' : targetFormat === 'ableton' ? 'als' : 'dawproject';
@@ -130,33 +129,33 @@ export default function DawConverterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0d0d0e] text-neutral-100 flex flex-col font-sans">
+    <div className="min-h-screen text-neutral-100 flex flex-col font-sans pb-16">
       <Header />
 
       <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6">
-        {/* Rare UI Hero Canvas */}
-        <div className="relative overflow-hidden rounded-[32px] border border-white/[0.08] bg-[#121215]/80 backdrop-blur-xl p-8 sm:p-10 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.7)] mb-8">
-          <div className="absolute -right-20 -top-20 opacity-20 blur-2xl pointer-events-none">
-            <FluidOrb size={320} color="#2a3040" />
+        {/* Liquid Glass Hero Canvas */}
+        <GlassCard className="relative overflow-hidden p-8 sm:p-10 mb-8">
+          <div className="absolute -right-20 -top-20 opacity-25 blur-2xl pointer-events-none">
+            <FluidOrb size={320} color="#1f3b5c" />
           </div>
 
           <div className="relative z-10 space-y-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-xs font-mono text-neutral-400">
-              <span className="w-1.5 h-1.5 rounded-full bg-neutral-400" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/[0.12] text-xs font-mono text-neutral-300">
+              <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
               <span>THE MIXING VAULT / DAW UTILITIES</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white flex items-center gap-2.5">
-              <Sliders className="w-6 h-6 text-neutral-300" />
-              <span>DAW Session Generator & Converter</span>
+              <Sliders className="w-6 h-6 text-sky-300" />
+              <span>DAW Session Generator &amp; Converter</span>
             </h1>
-            <p className="text-xs sm:text-sm text-neutral-400 max-w-3xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-neutral-300 max-w-3xl leading-relaxed">
               Convert multitrack stems or project structures into native, color-coded, ready-to-open session files for your digital audio workstation. No source DAW software required.
             </p>
           </div>
-        </div>
+        </GlassCard>
 
         {error && (
-          <div className="mb-6 p-4 rounded bg-red-950/40 border border-red-800 text-red-300 text-xs flex items-center justify-between">
+          <div className="mb-6 p-4 rounded-2xl bg-red-950/50 border border-red-500/40 text-red-200 text-xs flex items-center justify-between backdrop-blur-md">
             <span>{error}</span>
             <button onClick={() => setError(null)} className="underline hover:text-white">
               Dismiss
@@ -167,14 +166,14 @@ export default function DawConverterPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Left Column: Settings & Target DAW */}
           <div className="space-y-6">
-            <div className="rare-card p-6 space-y-4">
-              <h2 className="text-sm font-semibold uppercase tracking-wider text-neutral-300 flex items-center gap-2">
+            <GlassCard className="p-6 space-y-4">
+              <h2 className="text-sm font-semibold uppercase tracking-wider text-neutral-200 flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-cyan-400" />
                 <span>Project Parameters</span>
               </h2>
 
               <div>
-                <label className="block text-xs font-medium text-neutral-400 mb-1">
+                <label className="block text-xs font-medium text-neutral-300 mb-1">
                   Song / Session Title
                 </label>
                 <input
@@ -182,12 +181,12 @@ export default function DawConverterPage() {
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g. Sunday Service Worship Mix"
-                  className="w-full bg-[#16161a] border border-white/[0.08] rounded-xl px-3 py-2 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-cyan-500"
+                  className="liquid-input w-full rounded-xl px-3 py-2 text-sm text-white placeholder-neutral-500"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-neutral-400 mb-1">
+                <label className="block text-xs font-medium text-neutral-300 mb-1">
                   Tempo (BPM)
                 </label>
                 <input
@@ -197,20 +196,20 @@ export default function DawConverterPage() {
                   placeholder="120"
                   min="20"
                   max="300"
-                  className="w-full bg-[#16161a] border border-white/[0.08] rounded-xl px-3 py-2 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-cyan-500"
+                  className="liquid-input w-full rounded-xl px-3 py-2 text-sm text-white placeholder-neutral-500"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-neutral-400 mb-2">
+                <label className="block text-xs font-medium text-neutral-300 mb-2">
                   Target Destination DAW
                 </label>
                 <div className="space-y-2">
                   <label
-                    className={`flex items-center gap-3 p-2.5 rounded border cursor-pointer transition-colors ${
+                    className={`flex items-center gap-3 p-3 rounded-2xl border cursor-pointer transition-all ${
                       targetFormat === 'reaper'
-                        ? 'bg-neutral-800 border-cyan-500 text-white'
-                        : 'bg-neutral-950 border-white/[0.08] text-neutral-400 hover:text-neutral-200'
+                        ? 'bg-white/15 border-cyan-400/60 text-white shadow-md'
+                        : 'bg-white/[0.04] border-white/[0.1] text-neutral-300 hover:bg-white/[0.08]'
                     }`}
                   >
                     <input
@@ -223,17 +222,17 @@ export default function DawConverterPage() {
                     <div className="w-2.5 h-2.5 rounded-full bg-cyan-400 shrink-0" />
                     <div>
                       <div className="text-xs font-medium">REAPER (.rpp)</div>
-                      <div className="text-[10px] text-neutral-500">
+                      <div className="text-[10px] text-neutral-400">
                         Tracks, color grouping, aligned timeline items
                       </div>
                     </div>
                   </label>
 
                   <label
-                    className={`flex items-center gap-3 p-2.5 rounded border cursor-pointer transition-colors ${
+                    className={`flex items-center gap-3 p-3 rounded-2xl border cursor-pointer transition-all ${
                       targetFormat === 'ableton'
-                        ? 'bg-neutral-800 border-cyan-500 text-white'
-                        : 'bg-neutral-950 border-white/[0.08] text-neutral-400 hover:text-neutral-200'
+                        ? 'bg-white/15 border-amber-400/60 text-white shadow-md'
+                        : 'bg-white/[0.04] border-white/[0.1] text-neutral-300 hover:bg-white/[0.08]'
                     }`}
                   >
                     <input
@@ -243,20 +242,20 @@ export default function DawConverterPage() {
                       onChange={() => setTargetFormat('ableton')}
                       className="sr-only"
                     />
-                    <div className="w-2.5 h-2.5 rounded-full bg-yellow-400 shrink-0" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0" />
                     <div>
                       <div className="text-xs font-medium">Ableton Live (.als)</div>
-                      <div className="text-[10px] text-neutral-500">
+                      <div className="text-[10px] text-neutral-400">
                         Arranger audio tracks, clip timeline, auto-coloring
                       </div>
                     </div>
                   </label>
 
                   <label
-                    className={`flex items-center gap-3 p-2.5 rounded border cursor-pointer transition-colors ${
+                    className={`flex items-center gap-3 p-3 rounded-2xl border cursor-pointer transition-all ${
                       targetFormat === 'dawproject'
-                        ? 'bg-neutral-800 border-cyan-500 text-white'
-                        : 'bg-neutral-950 border-white/[0.08] text-neutral-400 hover:text-neutral-200'
+                        ? 'bg-white/15 border-purple-400/60 text-white shadow-md'
+                        : 'bg-white/[0.04] border-white/[0.1] text-neutral-300 hover:bg-white/[0.08]'
                     }`}
                   >
                     <input
@@ -269,7 +268,7 @@ export default function DawConverterPage() {
                     <div className="w-2.5 h-2.5 rounded-full bg-purple-400 shrink-0" />
                     <div>
                       <div className="text-xs font-medium">DAWproject (.dawproject)</div>
-                      <div className="text-[10px] text-neutral-500">
+                      <div className="text-[10px] text-neutral-400">
                         Universal standard (Studio One, Bitwig Studio)
                       </div>
                     </div>
@@ -277,50 +276,54 @@ export default function DawConverterPage() {
                 </div>
               </div>
 
-              <button
+              <GlassButton
+                material="tinted"
+                size="md"
                 onClick={handleGenerate}
                 disabled={isGenerating || tracks.length === 0}
-                className="w-full bg-white hover:bg-neutral-200 disabled:opacity-40 text-black font-semibold text-xs px-4 py-2.5 rounded transition-colors flex items-center justify-center gap-2 shadow-xs cursor-pointer disabled:cursor-not-allowed"
+                icon={<Download className="w-4 h-4" />}
+                iconPosition="start"
+                className="w-full bg-white text-black shadow-md"
               >
-                <Download className="w-4 h-4" />
-                <span>{isGenerating ? 'Packaging Session...' : 'Generate Project File'}</span>
-              </button>
-            </div>
+                {isGenerating ? 'Packaging Session...' : 'Generate Project File'}
+              </GlassButton>
+            </GlassCard>
 
-            {/* Instruction Tip */}
-            <div className="p-4 rounded-lg bg-neutral-900/30 border border-white/[0.08]/80 text-xs text-neutral-400 space-y-2">
+            <GlassCard className="p-5 text-xs text-neutral-300 space-y-2">
               <div className="font-semibold text-white flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-green-400" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                 <span>How to use:</span>
               </div>
-              <ol className="list-decimal list-inside space-y-1 text-neutral-400 leading-relaxed">
+              <ol className="list-decimal list-inside space-y-1 text-neutral-300 leading-relaxed">
                 <li>Add your stem filenames or drop audio tracks.</li>
                 <li>Pick your DAW format (REAPER, Ableton, or DAWproject).</li>
                 <li>Click Generate to download the project file.</li>
                 <li>Place the project file in the same folder as your audio stems and double click to open!</li>
               </ol>
-            </div>
+            </GlassCard>
           </div>
 
           {/* Right Column: Track List & Dropzone */}
           <div className="lg:col-span-2 space-y-6">
-            <div className="rare-card p-6">
+            <GlassCard className="p-6">
               <div className="flex items-center justify-between mb-4">
-                <h2 className="text-sm font-semibold uppercase tracking-wider text-neutral-300 flex items-center gap-2">
-                  <FileAudio className="w-4 h-4 text-neutral-400" />
+                <h2 className="text-sm font-semibold uppercase tracking-wider text-neutral-200 flex items-center gap-2">
+                  <FileAudio className="w-4 h-4 text-neutral-300" />
                   <span>Session Tracks ({tracks.length})</span>
                 </h2>
-                <button
+                <GlassButton
+                  material="clear"
+                  size="sm"
                   onClick={handleAddManualTrack}
-                  className="bg-neutral-800 hover:bg-neutral-700 text-white text-xs px-2.5 py-1.5 rounded transition-colors flex items-center gap-1.5"
+                  icon={<Plus className="w-3.5 h-3.5" />}
+                  iconPosition="start"
                 >
-                  <Plus className="w-3.5 h-3.5" />
-                  <span>Add Track</span>
-                </button>
+                  Add Track
+                </GlassButton>
               </div>
 
               {/* Drag and Drop Zone */}
-              <label className="block border-2 border-dashed border-white/[0.08] hover:border-neutral-700 rounded-lg p-6 text-center cursor-pointer transition-colors mb-4 group">
+              <label className="block border-2 border-dashed border-white/[0.15] hover:border-cyan-400/50 rounded-2xl p-6 text-center cursor-pointer transition-colors mb-4 group bg-white/[0.02]">
                 <input
                   type="file"
                   multiple
@@ -328,18 +331,17 @@ export default function DawConverterPage() {
                   onChange={handleFilesDropped}
                   className="hidden"
                 />
-                <FolderArchive className="w-8 h-8 text-neutral-600 group-hover:text-cyan-400 mx-auto mb-2 transition-colors" />
+                <FolderArchive className="w-8 h-8 text-neutral-400 group-hover:text-cyan-400 mx-auto mb-2 transition-colors" />
                 <div className="text-xs font-medium text-white mb-1">
                   Drop audio stem files here to auto-populate track names
                 </div>
-                <div className="text-[11px] text-neutral-500">
+                <div className="text-[11px] text-neutral-400">
                   WAV, FLAC, MP3, AIFF - audio files are not uploaded to any server; metadata is parsed locally
                 </div>
               </label>
 
-              {/* Tracks List */}
               {tracks.length === 0 ? (
-                <div className="text-center py-8 text-xs text-neutral-500">
+                <div className="text-center py-8 text-xs text-neutral-400">
                   No tracks added yet. Drop files above or click &quot;Add Track&quot;.
                 </div>
               ) : (
@@ -349,14 +351,14 @@ export default function DawConverterPage() {
                     return (
                       <div
                         key={t.id}
-                        className="flex items-center gap-3 p-2.5 rounded bg-neutral-950 border border-white/[0.08]/80 text-xs"
+                        className="flex items-center gap-3 p-2.5 rounded-xl bg-white/[0.04] border border-white/[0.1] text-xs"
                       >
                         <div
                           className="w-2.5 h-2.5 rounded-full shrink-0"
                           style={{ backgroundColor: cat.colorHex }}
                           title={`Detected instrument: ${cat.category}`}
                         />
-                        <span className="font-mono text-neutral-500 w-6 text-right shrink-0">
+                        <span className="font-mono text-neutral-400 w-6 text-right shrink-0">
                           {idx + 1}
                         </span>
                         <input
@@ -364,18 +366,18 @@ export default function DawConverterPage() {
                           value={t.name}
                           onChange={(e) => handleTrackChange(t.id, 'name', e.target.value)}
                           placeholder="Track name"
-                          className="flex-1 bg-transparent border-b border-transparent hover:border-neutral-700 focus:border-cyan-500 text-white px-1 py-0.5 focus:outline-none"
+                          className="flex-1 bg-transparent border-b border-transparent hover:border-white/20 focus:border-cyan-400 text-white px-1 py-0.5 focus:outline-none"
                         />
                         <input
                           type="text"
                           value={t.filename}
                           onChange={(e) => handleTrackChange(t.id, 'filename', e.target.value)}
                           placeholder="filename.wav"
-                          className="w-36 sm:w-48 bg-neutral-900/60 border border-white/[0.08] rounded px-2 py-1 text-neutral-400 text-[11px] focus:outline-none font-mono"
+                          className="w-36 sm:w-48 liquid-input rounded-lg px-2 py-1 text-neutral-200 text-[11px] font-mono"
                         />
                         <button
                           onClick={() => handleRemoveTrack(t.id)}
-                          className="text-neutral-500 hover:text-red-400 p-1 transition-colors"
+                          className="text-neutral-400 hover:text-red-300 p-1 transition-colors"
                           title="Remove track"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -385,7 +387,7 @@ export default function DawConverterPage() {
                   })}
                 </div>
               )}
-            </div>
+            </GlassCard>
           </div>
         </div>
       </main>

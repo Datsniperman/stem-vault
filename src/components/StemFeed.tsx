@@ -9,6 +9,7 @@ import { Hero } from './Hero';
 import { DisclaimerModal } from './DisclaimerModal';
 import { useAuth } from '@/context/AuthContext';
 import { Search, X, ArrowUpDown } from 'lucide-react';
+import { GlassCard } from '@/components/liquid-glass';
 
 interface StemFeedProps {
   initialStems: Stem[];
@@ -56,7 +57,7 @@ export function StemFeed({ initialStems }: StemFeedProps) {
   const activeEngineers = new Set(stems.map(s => s.uploader_handle)).size;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0a0a0a] text-neutral-200">
+    <div className="min-h-screen flex flex-col text-neutral-100">
       <Header onStemAdded={handleStemAdded} />
 
       <Hero
@@ -70,18 +71,18 @@ export function StemFeed({ initialStems }: StemFeedProps) {
         {/* Full-width Search Bar across the top */}
         <div className="mb-6 space-y-3">
           <div className="relative w-full">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-500 pointer-events-none" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400 pointer-events-none z-10" />
             <input
               type="text"
               value={search}
               onChange={e => setSearch(e.target.value)}
               placeholder="Search by song name..."
-              className="w-full bg-[#121212] border border-neutral-800 hover:border-neutral-700 rounded-lg pl-10 pr-10 py-3 text-sm text-neutral-100 placeholder-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors shadow-xs"
+              className="liquid-input w-full rounded-full pl-11 pr-10 py-3 text-sm text-neutral-100 placeholder-neutral-400"
             />
             {search && (
               <button
                 onClick={() => setSearch('')}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-neutral-500 hover:text-white transition-colors"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-white transition-colors"
                 aria-label="Clear search"
               >
                 <X className="w-4 h-4" />
@@ -89,22 +90,22 @@ export function StemFeed({ initialStems }: StemFeedProps) {
             )}
           </div>
 
-          <div className="flex items-center justify-between text-xs text-neutral-400">
+          <div className="flex items-center justify-between text-xs text-neutral-300">
             <span className="font-mono">
               {filtered.length} {filtered.length === 1 ? 'song found' : 'songs found'}
             </span>
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-mono uppercase text-neutral-500 flex items-center gap-1">
+              <span className="text-[11px] font-mono uppercase text-neutral-400 flex items-center gap-1">
                 <ArrowUpDown className="w-3 h-3" /> Sort:
               </span>
               <select
                 value={sort}
                 onChange={e => setSort(e.target.value as SortType)}
-                className="bg-[#121212] border border-neutral-800 text-neutral-300 text-xs rounded px-2.5 py-1.5 focus:outline-none focus:border-neutral-500 cursor-pointer"
+                className="liquid-input text-neutral-200 text-xs rounded-full px-3 py-1.5 cursor-pointer"
               >
-                <option value="newest">Newest First</option>
-                <option value="most_tracks">Most Stems</option>
-                <option value="most_downloaded">Most Downloaded</option>
+                <option value="newest" className="bg-neutral-900">Newest First</option>
+                <option value="most_tracks" className="bg-neutral-900">Most Stems</option>
+                <option value="most_downloaded" className="bg-neutral-900">Most Downloaded</option>
               </select>
             </div>
           </div>
@@ -135,7 +136,7 @@ export function StemFeed({ initialStems }: StemFeedProps) {
       </div>
 
       {/* Minimal Footer */}
-      <footer className="mt-auto border-t border-neutral-800/80 bg-[#0a0a0a]">
+      <footer className="mt-auto border-t border-neutral-800/80 ">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-neutral-400">
           <div className="flex flex-wrap items-center gap-3">
             <span className="text-white font-medium">The Mixing Vault</span>
@@ -182,7 +183,7 @@ function EmptyState({
   onReset: () => void;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center py-16 px-4 text-center bg-[#121212] border border-neutral-800/80 rounded-lg p-6">
+    <div className="flex flex-col items-center justify-center py-16 px-4 text-center liquid-card border border-neutral-800/80 rounded-lg p-6">
       <div className="w-10 h-10 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center text-neutral-400 mb-3">
         <Search className="w-5 h-5" />
       </div>

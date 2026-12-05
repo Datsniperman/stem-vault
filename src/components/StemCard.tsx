@@ -75,7 +75,7 @@ export function StemCard({
   return (
     <article
       onClick={() => router.push(`/stems/${stemData.id}`)}
-      className="group relative bg-[#121212] hover:bg-[#161618] border border-neutral-800/80 hover:border-neutral-700 rounded-lg p-5 flex flex-col justify-between space-y-4 cursor-pointer transition-all shadow-xs"
+      className="liquid-card group p-5 flex flex-col justify-between space-y-4 cursor-pointer"
     >
       {/* Top Header: Title, Artist, & Badges */}
       <div className="space-y-2">

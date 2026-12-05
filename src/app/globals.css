@@ -1,22 +1,23 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
-/* ── Rare UI / Studio Dark Theme Tokens ────────────────────────────── */
+/* ── Liquid Glass Studio Dark Theme Tokens ──────────────────────────── */
 @theme {
-  --color-bg-base:        #09090b;
-  --color-bg-surface:     #111114;
-  --color-bg-elevated:    #18181c;
-  --color-bg-well:        #0d0d10;
-  
-  --color-border-subtle:  rgba(255, 255, 255, 0.06);
-  --color-border:         rgba(255, 255, 255, 0.1);
-  --color-border-hover:   rgba(255, 255, 255, 0.22);
+  --color-bg-base:        #050508;
+  --color-bg-surface:     #101014;
+  --color-bg-elevated:    #18181f;
+  --color-bg-well:        #0a0a0e;
+
+  --color-border-subtle:  rgba(255, 255, 255, 0.08);
+  --color-border:         rgba(255, 255, 255, 0.16);
+  --color-border-hover:   rgba(255, 255, 255, 0.30);
 
   --color-text-primary:   #fafafa;
-  --color-text-secondary: #a1a1aa;
+  --color-text-secondary: #b4b4be;
   --color-text-muted:     #71717a;
 
-  --font-display: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-body:    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-body:    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-mono:    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -24,82 +25,123 @@
 @layer base {
   *, *::before, *::after { box-sizing: border-box; }
 
-  html { 
+  html {
     scroll-behavior: smooth;
     color-scheme: dark;
   }
 
   body {
-    background-color: #09090b;
-    color: #e4e4e7;
+    background-color: #050508;
+    color: #f4f4f5;
     font-family: var(--font-body);
     min-height: 100vh;
-    background-image: 
-      radial-gradient(120% 75% at 50% -5%, rgba(255, 255, 255, 0.05), transparent 60%),
-      radial-gradient(ellipse 60% 50% at 50% 100%, rgba(20, 20, 30, 0.35), transparent);
+    background-image:
+      radial-gradient(80% 55% at 15% 0%, rgba(56, 189, 248, 0.10), transparent 55%),
+      radial-gradient(70% 50% at 85% 10%, rgba(168, 85, 247, 0.10), transparent 55%),
+      radial-gradient(60% 50% at 50% 100%, rgba(16, 185, 129, 0.07), transparent 60%);
     background-attachment: fixed;
   }
 
   button { cursor: pointer; }
 
   *:focus-visible {
-    outline: 1px solid rgba(255, 255, 255, 0.4);
+    outline: 2px solid rgba(50, 145, 255, 0.7);
     outline-offset: 2px;
   }
 
   ::selection {
-    background: #27272a;
+    background: rgba(50, 145, 255, 0.35);
     color: #ffffff;
   }
 
   ::-webkit-scrollbar       { width: 6px; height: 6px; }
-  ::-webkit-scrollbar-track { background: #09090b; }
-  ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 9999px; }
-  ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+  ::-webkit-scrollbar-track { background: #050508; }
+  ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.28); }
 }
 
-/* ── Rare UI Utility Layer ────────────────────────────────────────────────── */
-.rare-canvas {
-  background-color: #111114;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+/* ── Liquid Glass Fallback & Studio Utilities ──────────────────────────── */
+.rare-canvas,
+.liquid-surface {
+  background: rgba(26, 26, 32, 0.56);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 28px;
-  box-shadow: 0 20px 60px -15px rgba(0, 0, 0, 0.7);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+    0 20px 60px -15px rgba(0, 0, 0, 0.72);
 }
 
-.rare-card {
-  background-color: #121216;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 20px;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+.rare-card,
+.liquid-card {
+  background: rgba(28, 28, 34, 0.52);
+  backdrop-filter: blur(18px) saturate(155%);
+  -webkit-backdrop-filter: blur(18px) saturate(155%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 24px;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+    0 14px 36px -12px rgba(0, 0, 0, 0.65);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, box-shadow 0.28s ease;
   position: relative;
 }
 
-.rare-card:hover {
-  border-color: rgba(255, 255, 255, 0.18);
+.rare-card:hover,
+.liquid-card:hover {
+  border-color: rgba(255, 255, 255, 0.28);
   transform: translateY(-2px);
-  box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.65);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+    0 20px 44px -12px rgba(0, 0, 0, 0.78);
 }
 
-.rare-pill {
+.rare-pill,
+.liquid-pill {
   border-radius: 9999px;
-  background-color: rgba(18, 18, 22, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(16px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  background: rgba(34, 34, 40, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+    0 8px 32px rgba(0, 0, 0, 0.45);
 }
 
-.rare-glass {
-  background-color: rgba(17, 17, 20, 0.75);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.08);
+.rare-glass,
+.liquid-glass {
+  background: rgba(24, 24, 30, 0.62);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.18);
+}
+
+.liquid-input {
+  background: rgba(18, 18, 24, 0.65);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.liquid-input:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.liquid-input:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(24, 24, 32, 0.78);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06);
 }
 
 .studio-grid {
-  background-size: 32px 32px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 36px 36px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
 }
 
 /* Equalizer keyframe animations */

@@ -16,9 +16,9 @@ export default function UnsubscribePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-neutral-200 flex flex-col font-sans">
+    <div className="min-h-screen  text-neutral-200 flex flex-col font-sans">
       {/* Top Bar */}
-      <header className="h-14 border-b border-neutral-800 bg-[#0a0a0a] flex items-center justify-between px-4 sm:px-6 sticky top-0 z-30">
+      <header className="h-14 border-b border-neutral-800  flex items-center justify-between px-4 sm:px-6 sticky top-0 z-30">
         <div className="flex items-center gap-3">
           <Link
             href="/"
@@ -37,7 +37,7 @@ export default function UnsubscribePage() {
 
       {/* Main Container */}
       <main className="max-w-md mx-auto w-full px-4 py-16 flex-1 flex flex-col justify-center">
-        <div className="bg-[#121212] border border-neutral-800 rounded-lg p-6 shadow-xl space-y-6">
+        <div className="liquid-card border border-neutral-800 rounded-lg p-6 shadow-xl space-y-6">
           <div className="text-center space-y-1.5">
             <div className="w-10 h-10 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center mx-auto text-white mb-3">
               <Mail className="w-5 h-5" />
@@ -49,7 +49,7 @@ export default function UnsubscribePage() {
           </div>
 
           {submitted ? (
-            <div className="bg-[#0d0d0e] border border-neutral-800 rounded-lg p-5 text-center space-y-3">
+            <div className=" border border-neutral-800 rounded-lg p-5 text-center space-y-3">
               <CheckCircle2 className="w-8 h-8 text-white mx-auto" />
               <h3 className="text-sm font-semibold text-white">Preferences Updated</h3>
               <p className="text-xs text-neutral-400 leading-relaxed">
@@ -74,11 +74,11 @@ export default function UnsubscribePage() {
                   value={email}
                   onChange={e => setEmail(e.target.value)}
                   placeholder="your-email@example.com"
-                  className="w-full bg-[#0d0d0e] border border-neutral-800 rounded px-3 py-2 text-xs text-neutral-200 focus:outline-none focus:border-neutral-500"
+                  className="w-full  border border-neutral-800 rounded px-3 py-2 text-xs text-neutral-200 focus:outline-none focus:border-neutral-500"
                 />
               </div>
 
-              <div className="bg-[#0d0d0e] border border-neutral-800 rounded p-3 space-y-2 text-xs">
+              <div className=" border border-neutral-800 rounded p-3 space-y-2 text-xs">
                 <label className="flex items-start gap-2 cursor-pointer">
                   <input
                     type="checkbox"

@@ -281,7 +281,7 @@ export function UploadMixModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-[fade-in_0.15s_ease-out]">
-      <div className="bg-[#121216] border border-white/[0.1] rounded-[28px] w-full max-w-lg shadow-2xl flex flex-col">
+      <div className="liquid-glass border border-white/[0.1] rounded-[28px] w-full max-w-lg shadow-2xl flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-white/[0.08]">
           <div>

@@ -134,7 +134,7 @@ export function EditStemModal({ isOpen, stem, onClose, onStemUpdated }: EditStem
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs animate-[fade-in_0.15s_ease-out]"
       onClick={e => { if (e.target === e.currentTarget) onClose(); }}
     >
-      <div className="bg-[#121212] border border-neutral-800 rounded-lg w-full max-w-xl max-h-[90vh] overflow-y-auto shadow-2xl flex flex-col">
+      <div className="liquid-card border border-neutral-800 rounded-lg w-full max-w-xl max-h-[90vh] overflow-y-auto shadow-2xl flex flex-col">
 
         {/* Modal Header */}
         <div className="px-6 py-4 border-b border-neutral-800 flex items-center justify-between shrink-0">
@@ -192,7 +192,7 @@ export function EditStemModal({ isOpen, stem, onClose, onStemUpdated }: EditStem
                         const match = users.find(u => u.id === nextId);
                         if (match) setUploaderHandle(match.displayName);
                       }}
-                      className="w-full bg-[#0d0d0e] border border-neutral-800 rounded px-2.5 py-1.5 text-neutral-200 text-xs focus:outline-none focus:border-neutral-500 cursor-pointer"
+                      className="w-full  border border-neutral-800 rounded px-2.5 py-1.5 text-neutral-200 text-xs focus:outline-none focus:border-neutral-500 cursor-pointer"
                     >
                       <option value="">(None / Anonymous)</option>
                       {users.map(u => {
@@ -218,7 +218,7 @@ export function EditStemModal({ isOpen, stem, onClose, onStemUpdated }: EditStem
                       value={uploaderHandle}
                       onChange={e => setUploaderHandle(e.target.value)}
                       placeholder="e.g. John Doe"
-                      className="w-full bg-[#0d0d0e] border border-neutral-800 rounded px-2.5 py-1.5 text-neutral-200 text-xs focus:outline-none focus:border-neutral-500"
+                      className="w-full  border border-neutral-800 rounded px-2.5 py-1.5 text-neutral-200 text-xs focus:outline-none focus:border-neutral-500"
                     />
                   </div>
                 </div>
@@ -273,7 +273,7 @@ export function EditStemModal({ isOpen, stem, onClose, onStemUpdated }: EditStem
               value={formData.description}
               onChange={handleChange}
               placeholder="Session notes, routing, cues..."
-              className="w-full bg-[#0d0d0e] border border-neutral-800 rounded px-3 py-2 text-neutral-200 text-xs focus:outline-none focus:border-neutral-500 placeholder-neutral-500 resize-none"
+              className="w-full  border border-neutral-800 rounded px-3 py-2 text-neutral-200 text-xs focus:outline-none focus:border-neutral-500 placeholder-neutral-500 resize-none"
             />
           </div>
 
@@ -320,7 +320,7 @@ function Field({ label, name, error, ...rest }: FieldProps) {
         name={name}
         {...rest}
         className={clsx(
-          'w-full bg-[#0d0d0e] border rounded px-3 py-1.5 text-neutral-200 text-xs focus:outline-none',
+          'w-full  border rounded px-3 py-1.5 text-neutral-200 text-xs focus:outline-none',
           error ? 'border-neutral-500' : 'border-neutral-800 focus:border-neutral-500'
         )}
       />
@@ -345,9 +345,9 @@ function SelectField({ label, name, options, ...rest }: SelectFieldProps) {
         id={name}
         name={name}
         {...rest}
-        className="w-full bg-[#0d0d0e] border border-neutral-800 rounded px-3 py-1.5 text-neutral-200 text-xs focus:outline-none focus:border-neutral-500 cursor-pointer"
+        className="w-full  border border-neutral-800 rounded px-3 py-1.5 text-neutral-200 text-xs focus:outline-none focus:border-neutral-500 cursor-pointer"
       >
-        {options.map(o => <option key={o} value={o} className="bg-[#121212]">{o}</option>)}
+        {options.map(o => <option key={o} value={o} className="liquid-card">{o}</option>)}
       </select>
     </div>
   );

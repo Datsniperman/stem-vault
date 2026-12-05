@@ -16,7 +16,7 @@ export function DisclaimerModal({ isOpen, onClose }: DisclaimerModalProps) {
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs animate-[fade-in_0.15s_ease-out]"
       onClick={e => { if (e.target === e.currentTarget) onClose(); }}
     >
-      <div className="bg-[#121212] border border-neutral-800 rounded-lg w-full max-w-lg shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+      <div className="liquid-card border border-neutral-800 rounded-lg w-full max-w-lg shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
         {/* Header */}
         <div className="px-6 py-4 border-b border-neutral-800 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2">
@@ -32,7 +32,7 @@ export function DisclaimerModal({ isOpen, onClose }: DisclaimerModalProps) {
         </div>
 
         <div className="p-6 space-y-4 text-xs text-neutral-300 leading-relaxed overflow-y-auto">
-          <div className="bg-[#0d0d0e] border border-neutral-800 rounded p-3 text-neutral-400 space-y-1">
+          <div className=" border border-neutral-800 rounded p-3 text-neutral-400 space-y-1">
             <p className="font-semibold text-white">Tyler Kerpsack All Access Community Hub</p>
             <p>
               The Mixing Vault is the private worship multitrack archive for Tyler Kerpsack All Access members.
@@ -77,7 +77,7 @@ export function DisclaimerModal({ isOpen, onClose }: DisclaimerModalProps) {
           </div>
         </div>
 
-        <div className="px-6 py-3 bg-[#0d0d0e] border-t border-neutral-800 flex justify-end shrink-0">
+        <div className="px-6 py-3  border-t border-neutral-800 flex justify-end shrink-0">
           <button
             onClick={onClose}
             className="bg-white hover:bg-neutral-200 text-black font-semibold text-xs px-4 py-1.5 rounded transition-colors"

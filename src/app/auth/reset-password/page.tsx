@@ -55,7 +55,7 @@ export default function ResetPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0d0d0e] text-neutral-100 flex items-center justify-center p-4">
+    <div className="min-h-screen  text-neutral-100 flex items-center justify-center p-4">
       <div className="rare-card w-full max-w-md shadow-2xl p-6 space-y-6">
 
         {/* Brand Header */}

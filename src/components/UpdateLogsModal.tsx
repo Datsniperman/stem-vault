@@ -25,7 +25,7 @@ export function UpdateLogsModal({ isOpen, onClose }: UpdateLogsModalProps) {
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs animate-[fade-in_0.15s_ease-out]"
       onClick={e => { if (e.target === e.currentTarget) onClose(); }}
     >
-      <div className="bg-[#121212] border border-neutral-800 rounded-lg w-full max-w-lg shadow-2xl overflow-hidden flex flex-col max-h-[85vh] text-xs">
+      <div className="liquid-card border border-neutral-800 rounded-lg w-full max-w-lg shadow-2xl overflow-hidden flex flex-col max-h-[85vh] text-xs">
         {/* Header */}
         <div className="px-5 py-4 border-b border-neutral-800 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2">
@@ -70,7 +70,7 @@ export function UpdateLogsModal({ isOpen, onClose }: UpdateLogsModalProps) {
         </div>
 
         {/* Footer */}
-        <div className="px-5 py-3 border-t border-neutral-800 bg-[#0d0d0e] flex items-center justify-between text-neutral-400 shrink-0">
+        <div className="px-5 py-3 border-t border-neutral-800  flex items-center justify-between text-neutral-400 shrink-0">
           <div className="flex items-center gap-1.5">
             <GitCommit className="w-3.5 h-3.5 text-neutral-400" />
             <span>The Mixing Vault</span>

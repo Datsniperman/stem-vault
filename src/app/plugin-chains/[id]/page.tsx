@@ -83,7 +83,7 @@ export default function PluginChainDetailPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0d0d0e] flex items-center justify-center text-neutral-400">
+      <div className="min-h-screen  flex items-center justify-center text-neutral-400">
         <Loader2 className="w-6 h-6 animate-spin mr-2" />
         <span className="text-xs font-mono">Loading signal chain...</span>
       </div>
@@ -92,7 +92,7 @@ export default function PluginChainDetailPage() {
 
   if (error || !chain) {
     return (
-      <div className="min-h-screen bg-[#0d0d0e] flex flex-col items-center justify-center p-4 text-center">
+      <div className="min-h-screen  flex flex-col items-center justify-center p-4 text-center">
         <AlertCircle className="w-10 h-10 text-neutral-500 mb-3" />
         <h2 className="text-base font-semibold text-white">{error || 'Plugin Chain Not Found'}</h2>
         <Link
@@ -107,7 +107,7 @@ export default function PluginChainDetailPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0d0d0e] text-neutral-100 pb-24">
+    <div className="min-h-screen  text-neutral-100 pb-24">
       <Header />
 
       {/* Top Breadcrumb & Action Pill Bar */}
@@ -157,7 +157,7 @@ export default function PluginChainDetailPage() {
 
       {/* Rare UI Hero Canvas */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-3">
-        <div className="relative overflow-hidden rounded-[32px] border border-white/[0.08] bg-[#121215]/80 backdrop-blur-xl p-8 sm:p-10 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.7)] space-y-4">
+        <div className="relative overflow-hidden rounded-[32px] border border-white/[0.08] liquid-surface p-8 sm:p-10 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.7)] space-y-4">
           <div className="absolute -right-20 -top-20 opacity-20 blur-2xl pointer-events-none">
             <FluidOrb size={320} color="#352835" />
           </div>

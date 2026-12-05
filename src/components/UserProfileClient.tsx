@@ -39,7 +39,7 @@ export function UserProfileClient({ handle: initialHandle, profile, stems: initi
   const totalTracks = stems.reduce((sum, s) => sum + (s.track_count || 0), 0);
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-neutral-200 pb-20">
+    <div className="min-h-screen  text-neutral-200 pb-20">
       <Header onStemAdded={() => {}} />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
@@ -54,7 +54,7 @@ export function UserProfileClient({ handle: initialHandle, profile, stems: initi
         </Link>
 
         {/* User Card */}
-        <div className="bg-[#121212] border border-neutral-800/80 rounded-lg p-6 shadow-xs">
+        <div className="liquid-card border border-neutral-800/80 rounded-lg p-6 shadow-xs">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
 
             <div className="flex items-center gap-4">
@@ -83,7 +83,7 @@ export function UserProfileClient({ handle: initialHandle, profile, stems: initi
             </div>
 
             {/* Quick Stats */}
-            <div className="flex items-center gap-3 bg-[#0d0d0e] border border-neutral-800 px-4 py-2.5 rounded text-xs font-mono">
+            <div className="flex items-center gap-3  border border-neutral-800 px-4 py-2.5 rounded text-xs font-mono">
               <div className="text-center">
                 <p className="font-semibold text-white">{stems.length}</p>
                 <p className="text-[10px] text-neutral-400">Sessions</p>
@@ -112,7 +112,7 @@ export function UserProfileClient({ handle: initialHandle, profile, stems: initi
           </div>
 
           {stems.length === 0 ? (
-            <div className="bg-[#121212] border border-neutral-800/80 p-8 text-center rounded-lg text-xs text-neutral-400">
+            <div className="liquid-card border border-neutral-800/80 p-8 text-center rounded-lg text-xs text-neutral-400">
               This member has not uploaded any multitrack packs yet.
             </div>
           ) : (

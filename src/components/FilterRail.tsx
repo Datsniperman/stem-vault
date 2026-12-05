@@ -52,7 +52,7 @@ export function FilterRail({
 }: FilterRailProps) {
   return (
     <aside className="w-full lg:w-60 xl:w-64 shrink-0">
-      <div className="lg:sticky lg:top-[72px] space-y-6 bg-[#121212] border border-neutral-800/80 rounded-lg p-4 shadow-sm">
+      <div className="lg:sticky lg:top-[72px] space-y-6 liquid-card border border-neutral-800/80 rounded-lg p-4 shadow-sm">
 
         {/* Search Input */}
         <div className="space-y-1.5">
@@ -64,7 +64,7 @@ export function FilterRail({
               value={search}
               onChange={e => onSearchChange(e.target.value)}
               placeholder="Song title, artist..."
-              className="w-full bg-[#0d0d0e] border border-neutral-800 rounded pl-8 pr-7 py-1.5 text-xs text-neutral-200 placeholder-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors"
+              className="w-full  border border-neutral-800 rounded pl-8 pr-7 py-1.5 text-xs text-neutral-200 placeholder-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors"
             />
             {search && (
               <button

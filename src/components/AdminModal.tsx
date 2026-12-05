@@ -172,7 +172,7 @@ export function AdminModal({ isOpen, onClose }: AdminModalProps) {
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs animate-[fade-in_0.15s_ease-out]"
       onClick={e => { if (e.target === e.currentTarget) onClose(); }}
     >
-      <div className="bg-[#121212] border border-neutral-800 rounded-lg w-full max-w-2xl max-h-[90vh] shadow-2xl flex flex-col overflow-hidden">
+      <div className="liquid-card border border-neutral-800 rounded-lg w-full max-w-2xl max-h-[90vh] shadow-2xl flex flex-col overflow-hidden">
 
         {/* Header */}
         <div className="px-6 py-4 border-b border-neutral-800 flex items-center justify-between shrink-0">
@@ -189,7 +189,7 @@ export function AdminModal({ isOpen, onClose }: AdminModalProps) {
         </div>
 
         {/* Tabs Bar */}
-        <div className="flex gap-1 px-6 py-2 border-b border-neutral-800 shrink-0 bg-[#0d0d0e]">
+        <div className="flex gap-1 px-6 py-2 border-b border-neutral-800 shrink-0 ">
           {TABS.map(tab => (
             <button
               key={tab.id}
@@ -226,7 +226,7 @@ export function AdminModal({ isOpen, onClose }: AdminModalProps) {
                 </div>
               ) : (
                 pendingStems.map(stem => (
-                  <div key={stem.id} className="bg-[#0d0d0e] border border-neutral-800 rounded-lg p-3.5 space-y-2">
+                  <div key={stem.id} className=" border border-neutral-800 rounded-lg p-3.5 space-y-2">
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <p className="text-sm font-semibold text-white truncate">{stem.title}</p>
@@ -272,7 +272,7 @@ export function AdminModal({ isOpen, onClose }: AdminModalProps) {
                 </div>
               ) : (
                 flaggedStems.map(stem => (
-                  <div key={stem.id} className="bg-[#0d0d0e] border border-neutral-800 rounded-lg p-3.5 space-y-2">
+                  <div key={stem.id} className=" border border-neutral-800 rounded-lg p-3.5 space-y-2">
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <p className="text-sm font-semibold text-white truncate">{stem.title}</p>
@@ -317,14 +317,14 @@ export function AdminModal({ isOpen, onClose }: AdminModalProps) {
                   value={stemFilter}
                   onChange={e => setStemFilter(e.target.value)}
                   placeholder="Filter all stems..."
-                  className="w-full bg-[#0d0d0e] border border-neutral-800 rounded pl-8 pr-3 py-1.5 text-xs text-neutral-200 focus:outline-none focus:border-neutral-500"
+                  className="w-full  border border-neutral-800 rounded pl-8 pr-3 py-1.5 text-xs text-neutral-200 focus:outline-none focus:border-neutral-500"
                 />
               </div>
 
               {loadingStems ? (
                 <p className="text-xs text-neutral-400 py-4 text-center">Loading...</p>
               ) : (
-                <div className="border border-neutral-800 rounded-lg divide-y divide-neutral-800/80 overflow-hidden bg-[#0d0d0e]">
+                <div className="border border-neutral-800 rounded-lg divide-y divide-neutral-800/80 overflow-hidden ">
                   {filteredAllStems.map(stem => (
                     <div key={stem.id} className="p-3 flex items-center justify-between gap-3 hover:bg-neutral-900/60 transition-colors">
                       <div className="min-w-0">
@@ -361,7 +361,7 @@ export function AdminModal({ isOpen, onClose }: AdminModalProps) {
           {/* ── USERS TAB ── */}
           {activeTab === 'users' && (
             <div className="space-y-4">
-              <div className="bg-[#0d0d0e] border border-neutral-800 rounded-lg p-3.5 space-y-2">
+              <div className=" border border-neutral-800 rounded-lg p-3.5 space-y-2">
                 <h3 className="text-xs font-semibold text-white uppercase tracking-wider flex items-center gap-1.5">
                   <Award className="w-3.5 h-3.5 text-neutral-300" />
                   <span>Update Member Role</span>
@@ -374,13 +374,13 @@ export function AdminModal({ isOpen, onClose }: AdminModalProps) {
                     value={emailInput}
                     onChange={e => setEmailInput(e.target.value)}
                     placeholder="user@email.com"
-                    className="flex-1 bg-[#121212] border border-neutral-800 rounded px-3 py-1.5 text-xs text-neutral-200 focus:outline-none focus:border-neutral-500"
+                    className="flex-1 liquid-card border border-neutral-800 rounded px-3 py-1.5 text-xs text-neutral-200 focus:outline-none focus:border-neutral-500"
                   />
 
                   <select
                     value={selectedRole}
                     onChange={e => setSelectedRole(e.target.value as UserRole)}
-                    className="bg-[#121212] border border-neutral-800 rounded px-3 py-1.5 text-xs text-neutral-200 focus:outline-none focus:border-neutral-500 cursor-pointer"
+                    className="liquid-card border border-neutral-800 rounded px-3 py-1.5 text-xs text-neutral-200 focus:outline-none focus:border-neutral-500 cursor-pointer"
                   >
                     <option value="verified">Verified</option>
                     <option value="admin">Admin</option>
@@ -408,7 +408,7 @@ export function AdminModal({ isOpen, onClose }: AdminModalProps) {
                       value={filterSearch}
                       onChange={e => setFilterSearch(e.target.value)}
                       placeholder="Filter members..."
-                      className="w-full bg-[#0d0d0e] border border-neutral-800 rounded pl-7 pr-2 py-1 text-xs text-neutral-200 focus:outline-none focus:border-neutral-500"
+                      className="w-full  border border-neutral-800 rounded pl-7 pr-2 py-1 text-xs text-neutral-200 focus:outline-none focus:border-neutral-500"
                     />
                   </div>
                 </div>
@@ -418,7 +418,7 @@ export function AdminModal({ isOpen, onClose }: AdminModalProps) {
                 ) : filteredProfiles.length === 0 ? (
                   <p className="text-xs text-neutral-400 py-4 text-center">No profiles found.</p>
                 ) : (
-                  <div className="border border-neutral-800 rounded-lg divide-y divide-neutral-800/80 overflow-hidden bg-[#0d0d0e]">
+                  <div className="border border-neutral-800 rounded-lg divide-y divide-neutral-800/80 overflow-hidden ">
                     {filteredProfiles.map(p => (
                       <div key={p.id} className="p-3 flex items-center justify-between gap-3 hover:bg-neutral-900/60 transition-colors">
                         <div className="min-w-0">

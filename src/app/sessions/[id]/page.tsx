@@ -116,7 +116,7 @@ export default function SessionDetailPage() {
     'Tyler Kerpsack All Access';
 
   return (
-    <div className="min-h-screen bg-[#0d0d0e] text-neutral-100 flex flex-col font-sans pb-24">
+    <div className="min-h-screen  text-neutral-100 flex flex-col font-sans pb-24">
       <Header />
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
