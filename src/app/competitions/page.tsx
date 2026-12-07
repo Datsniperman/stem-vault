@@ -1,5 +1,7 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
+import { buildMetadata } from '@/lib/seo';
 import {
   Trophy,
   Clock,
@@ -13,6 +15,13 @@ import { FluidOrb } from '@/components/ui/fluid-orb';
 import { GlassCard, GlassLayer } from '@/components/liquid-glass';
 
 export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = buildMetadata({
+  title: 'Mix Competitions',
+  description:
+    'Test your mixing skills against community engineers. Download multitrack stems and submit your mix directly through The Mixing Vault.',
+  path: '/competitions',
+});
 
 export default async function CompetitionsPage() {
   const pool = getDbPool();

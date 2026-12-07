@@ -20,16 +20,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const { data: stem } = await db
     .from('stems')
-    .select('title, artist, description')
+    .select('title, artist, description, uploader_handle')
     .eq('id', id)
     .single();
 
   if (!stem) return { title: 'The Mixing Vault' };
 
   const title = `${stem.title} — ${stem.artist} | The Mixing Vault`;
+  const uploader = stem.uploader_handle ? `Uploaded by @${stem.uploader_handle}` : null;
+  const parts = [`Song: ${stem.title}`, `Artist/Church: ${stem.artist}`, ...(uploader ? [uploader] : [])];
   const description = stem.description
-    ? stem.description.slice(0, 160)
-    : `Download the multitrack session for "${stem.title}" by ${stem.artist} from The Mixing Vault — Tyler Kerpsack All Access.`;
+    ? `${parts.join(' • ')} — ${stem.description.slice(0, 120)}`
+    : parts.join(' • ');
 
   return {
     title,
@@ -39,6 +41,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description,
       type: 'music.song',
       siteName: 'The Mixing Vault',
+      url: `/stems/${id}`,
     },
     twitter: {
       card: 'summary',

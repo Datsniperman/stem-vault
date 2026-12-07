@@ -13,16 +13,22 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'The Mixing Vault',
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://www.mixingvault.com'),
+  title: 'The Mixing Vault — Multitrack Archive & Mix Lab',
+  description:
+    'Download studio multitracks, stream recorded mixing sessions, share plugin chains, and enter community mix competitions on The Mixing Vault.',
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://beta.mixingvault.com'),
   openGraph: {
-    title: 'The Mixing Vault',
+    title: 'The Mixing Vault — Multitrack Archive & Mix Lab',
+    description:
+      'Download studio multitracks, stream recorded mixing sessions, share plugin chains, and enter community mix competitions on The Mixing Vault.',
     type: 'website',
     siteName: 'The Mixing Vault',
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'The Mixing Vault',
+    card: 'summary',
+    title: 'The Mixing Vault — Multitrack Archive & Mix Lab',
+    description:
+      'Download studio multitracks, stream recorded mixing sessions, share plugin chains, and enter community mix competitions on The Mixing Vault.',
   },
 };
 

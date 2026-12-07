@@ -158,7 +158,15 @@ export async function proxy(request: NextRequest) {
     pathname === '/robots.txt' ||
     pathname === '/sitemap.xml';
 
-  if (isPublicAssetOrAuth) {
+  const userAgent = request.headers.get('user-agent') || '';
+  const isSocialCrawler =
+    !pathname.startsWith('/api/') &&
+    (request.method === 'GET' || request.method === 'HEAD') &&
+    /(Discordbot|Slackbot|Twitterbot|facebookexternalhit|LinkedInBot|WhatsApp|TelegramBot|Embedly|Applebot|Pinterest)/i.test(
+      userAgent
+    );
+
+  if (isPublicAssetOrAuth || isSocialCrawler) {
     return NextResponse.next();
   }
 
